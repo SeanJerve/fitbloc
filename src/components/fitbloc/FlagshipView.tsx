@@ -3,7 +3,7 @@ import { useGSAP } from '@gsap/react';
 import { AnimatePresence, motion } from 'framer-motion';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { ArrowUp, ArrowUpRight, Clock3, MapPin } from 'lucide-react';
+import { ArrowUpRight, Clock3, MapPin } from 'lucide-react';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
 import { Button } from '@/components/ui/button';
 import { FitblocMark } from '@/components/fitbloc/FitblocMark';
@@ -11,24 +11,16 @@ import { FacebookIcon, InstagramIcon } from '@/components/fitbloc/SocialIcons';
 import { SpacesGallery } from '@/components/fitbloc/SpacesGallery';
 import { TourCinema } from '@/components/fitbloc/TourCinema';
 import { AMENITIES, FITBLOC_CONTACT, FITBLOC_FAQS } from '@/data/fitblocData';
-import { buildFitblocMessengerUrl, cn, getManilaClubStatus } from '@/lib/utils';
+import { cn, getManilaClubStatus } from '@/lib/utils';
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
-
-interface FlagshipViewProps {
-  onSwitchView: (view: 'flagship' | 'proposal') => void;
-  onScrollTop: () => void;
-}
 
 const HOURS_ROWS = [
   { days: 'Monday to Saturday', time: '5:00 AM - 10:00 PM', isSunday: false },
   { days: 'Sunday', time: '10:00 AM - 10:00 PM', isSunday: true },
 ];
 
-const MESSENGER_INQUIRY =
-  'Hi Fitbloc Gym Daraga! I would like to book a free fitness assessment and inquire about current membership rates.';
-
-export function FlagshipView({ onSwitchView, onScrollTop }: FlagshipViewProps) {
+export function FlagshipView() {
   const rootRef = React.useRef<HTMLDivElement | null>(null);
   const heroRef = React.useRef<HTMLElement | null>(null);
 
@@ -117,7 +109,6 @@ export function FlagshipView({ onSwitchView, onScrollTop }: FlagshipViewProps) {
   );
 
   const activePerk = AMENITIES[activePerkIdx] ?? AMENITIES[0];
-  const messengerHref = buildFitblocMessengerUrl(MESSENGER_INQUIRY);
 
   return (
     <div ref={rootRef} className="bg-obsidian text-zinc-100">
@@ -179,8 +170,8 @@ export function FlagshipView({ onSwitchView, onScrollTop }: FlagshipViewProps) {
               </div>
 
               <Button asChild variant="white" size="lg" className="flex-1 sm:flex-initial">
-                <a href={messengerHref} target="_blank" rel="noopener noreferrer">
-                  Book Free Assessment
+                <a href={FITBLOC_CONTACT.facebook} target="_blank" rel="noopener noreferrer">
+                  Book Assessment
                   <ArrowUpRight className="h-4 w-4" strokeWidth={2} aria-hidden="true" />
                 </a>
               </Button>
@@ -251,7 +242,7 @@ export function FlagshipView({ onSwitchView, onScrollTop }: FlagshipViewProps) {
           </div>
 
           <p className="mt-6 text-xs text-zinc-400 max-w-md mx-auto leading-relaxed">
-            *Group classes follow Fitbloc’s monthly schedule. On-site shower rooms are not available, so please bring a towel and fresh shirt.
+            Group classes follow Fitbloc’s monthly schedule. On-site shower rooms are not available, so please bring a towel and fresh shirt.
           </p>
 
           {/* Compact Integrated FAQ Before Gallery */}
@@ -369,7 +360,7 @@ export function FlagshipView({ onSwitchView, onScrollTop }: FlagshipViewProps) {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="Fitbloc Gym Instagram"
-                  className="inline-flex h-11 w-11 items-center justify-center rounded-full text-zinc-400 hover:text-chalk hover:bg-white/[0.06] transition-colors"
+                  className="inline-flex h-11 w-11 items-center justify-center rounded-full text-zinc-400 hover:text-chalk hover:bg-white/[0.06] transition-colors duration-300"
                 >
                   <InstagramIcon className="h-[17px] w-[17px]" />
                 </a>
@@ -378,29 +369,11 @@ export function FlagshipView({ onSwitchView, onScrollTop }: FlagshipViewProps) {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="Fitbloc Gym Facebook"
-                  className="inline-flex h-11 w-11 items-center justify-center rounded-full text-zinc-400 hover:text-chalk hover:bg-white/[0.06] transition-colors"
+                  className="inline-flex h-11 w-11 items-center justify-center rounded-full text-zinc-400 hover:text-chalk hover:bg-white/[0.06] transition-colors duration-300"
                 >
                   <FacebookIcon className="h-[17px] w-[17px]" />
                 </a>
               </div>
-            </div>
-
-            <div className="flex flex-wrap items-center gap-2 sm:gap-3">
-              <button
-                type="button"
-                onClick={() => onSwitchView('proposal')}
-                className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center px-2.5 hover:text-zinc-200 cursor-pointer transition-colors"
-              >
-                Proposal
-              </button>
-              <button
-                type="button"
-                onClick={onScrollTop}
-                aria-label="Back to top"
-                className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/15 bg-white/[0.04] text-zinc-200 hover:bg-chalk hover:text-obsidian active:scale-95 transition-[background-color,color,transform] duration-150 cursor-pointer"
-              >
-                <ArrowUp className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
-              </button>
             </div>
           </div>
         </div>

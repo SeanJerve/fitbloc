@@ -1,7 +1,7 @@
 # Formal Website Showcase Proposal
 
 **Prepared For:** Fitbloc Gym Daraga (2/F Doña Maria Bldg., Brgy. Tagas, Daraga, 4501 Albay)  
-**Prepared By:** Sean Jerve Rebancos — Web Developer & Systems Architect  
+**Prepared By:** Sean Jerve Rebancos — Web Developer (https://sean-jerve.vercel.app)  
 **Contact:** seanjerverebancos@gmail.com  
 **Proposal Reference:** `FITBLOC-2026-01`  
 **Date:** November 28, 2026  
@@ -97,5 +97,5 @@ By signing below, Fitbloc Gym Daraga approves the selected package under Proposa
 | :--- | :--- |
 | Signature: `___________________________` | Signature: `___________________________` |
 | Printed Name: `________________________` | Printed Name: **Sean Jerve Rebancos** |
-| Designation: `_________________________` | Role: Web Developer & Systems Architect |
+| Designation: `_________________________` | Portfolio: https://sean-jerve.vercel.app |
 | Date: `________________________________` | Email: `seanjerverebancos@gmail.com` |

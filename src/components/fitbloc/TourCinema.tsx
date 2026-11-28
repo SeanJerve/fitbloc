@@ -169,13 +169,66 @@ export function TourCinema() {
   React.useEffect(() => {
     const vid = videoRef.current;
     if (!vid) return;
+
+    vid.defaultMuted = true;
     vid.muted = true;
+    vid.setAttribute('muted', '');
+    vid.setAttribute('playsinline', '');
+    vid.setAttribute('webkit-playsinline', '');
+
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (reduceMotion) {
       vid.pause();
       return;
     }
-    vid.play().catch((err) => console.warn('Autoplay deferred by browser policy:', err));
+
+    const tryPlay = () => {
+      if (!vid.paused) return;
+      vid.muted = true;
+      const playPromise = vid.play();
+      if (playPromise && typeof playPromise.catch === 'function') {
+        playPromise.catch(() => {
+          // Will retry on visibility or first touch gesture
+        });
+      }
+    };
+
+    tryPlay();
+
+    const onReady = () => tryPlay();
+    vid.addEventListener('loadeddata', onReady);
+    vid.addEventListener('canplay', onReady);
+
+    const onVisibility = () => {
+      if (!document.hidden) tryPlay();
+    };
+    document.addEventListener('visibilitychange', onVisibility);
+
+    const onFirstTouch = () => tryPlay();
+    window.addEventListener('touchstart', onFirstTouch, { passive: true, once: true });
+    window.addEventListener('pointerdown', onFirstTouch, { passive: true, once: true });
+
+    let observer: IntersectionObserver | null = null;
+    if ('IntersectionObserver' in window) {
+      observer = new IntersectionObserver(
+        (entries) => {
+          if (entries.some((entry) => entry.isIntersecting)) {
+            tryPlay();
+          }
+        },
+        { threshold: 0.15 }
+      );
+      observer.observe(vid);
+    }
+
+    return () => {
+      vid.removeEventListener('loadeddata', onReady);
+      vid.removeEventListener('canplay', onReady);
+      document.removeEventListener('visibilitychange', onVisibility);
+      window.removeEventListener('touchstart', onFirstTouch);
+      window.removeEventListener('pointerdown', onFirstTouch);
+      observer?.disconnect();
+    };
   }, []);
 
   const syncChapter = React.useCallback((time: number) => {
@@ -311,6 +364,8 @@ export function TourCinema() {
                 loop
                 muted
                 playsInline
+                disablePictureInPicture
+                disableRemotePlayback
                 preload="auto"
                 className="h-full w-full scale-[1.08] object-cover"
                 onTimeUpdate={(e) => syncChapter(e.currentTarget.currentTime)}

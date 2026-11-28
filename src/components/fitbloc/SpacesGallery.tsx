@@ -1,10 +1,10 @@
 import * as React from 'react';
+import { createPortal } from 'react-dom';
 import { useGSAP } from '@gsap/react';
 import { AnimatePresence, motion } from 'framer-motion';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { ChevronLeft, ChevronRight } from 'lucide-react';
-import { Dialog, DialogContent, DialogDescription, DialogTitle } from '@/components/ui/dialog';
+import { X } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
@@ -61,7 +61,7 @@ function RepelTile({ photo, overrideAspect, extraClass, onOpen }: RepelTileProps
       <button
         type="button"
         onClick={onOpen}
-        aria-label={`Open photograph: ${photo.alt}`}
+        aria-label={`View photo: ${photo.alt}`}
         className={cn(
           'repel-tile group relative block w-full overflow-hidden rounded-[16px] sm:rounded-[20px] border border-white/[0.08] bg-obsidian-elevated cursor-pointer will-change-transform transition-[border-color,box-shadow] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:border-white/30 hover:shadow-[0_24px_60px_rgba(0,0,0,0.75)] focus-visible:outline-2 focus-visible:outline-chalk',
           overrideAspect || photo.aspect
@@ -72,8 +72,9 @@ function RepelTile({ photo, overrideAspect, extraClass, onOpen }: RepelTileProps
           alt={photo.alt}
           width={1080}
           height={1920}
+          fetchPriority="low"
           decoding="async"
-          className="h-full w-full object-cover brightness-[0.86] contrast-[1.04] transition-[filter] duration-300 group-hover:brightness-105"
+          className="h-full w-full object-cover brightness-[0.86] contrast-[1.04] transition-[filter] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:brightness-105"
         />
         <div
           aria-hidden="true"
@@ -140,10 +141,10 @@ export function SpacesGallery() {
       const tiles = gsap.utils.toArray<HTMLElement>('.repel-tile');
       const setters = tiles.map((tile) => ({
         tile,
-        xTo: gsap.quickTo(tile, 'x', { duration: 0.48, ease: 'power3.out' }),
-        yTo: gsap.quickTo(tile, 'y', { duration: 0.48, ease: 'power3.out' }),
-        rxTo: gsap.quickTo(tile, 'rotateX', { duration: 0.48, ease: 'power3.out' }),
-        ryTo: gsap.quickTo(tile, 'rotateY', { duration: 0.48, ease: 'power3.out' }),
+        xTo: gsap.quickTo(tile, 'x', { duration: 0.5, ease: 'power3.out' }),
+        yTo: gsap.quickTo(tile, 'y', { duration: 0.5, ease: 'power3.out' }),
+        rxTo: gsap.quickTo(tile, 'rotateX', { duration: 0.5, ease: 'power3.out' }),
+        ryTo: gsap.quickTo(tile, 'rotateY', { duration: 0.5, ease: 'power3.out' }),
       }));
 
       const sectionEl = sectionRef.current;
@@ -196,23 +197,14 @@ export function SpacesGallery() {
 
   const activePhoto = lightboxIdx !== null ? ALL_PHOTOS[lightboxIdx] ?? null : null;
 
-  const stepPhoto = React.useCallback(
-    (delta: number) => {
-      if (lightboxIdx === null) return;
-      setLightboxIdx((lightboxIdx + delta + ALL_PHOTOS.length) % ALL_PHOTOS.length);
-    },
-    [lightboxIdx]
-  );
-
   React.useEffect(() => {
     if (lightboxIdx === null) return;
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'ArrowRight') stepPhoto(1);
-      if (e.key === 'ArrowLeft') stepPhoto(-1);
+      if (e.key === 'Escape') setLightboxIdx(null);
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [lightboxIdx, stepPhoto]);
+  }, [lightboxIdx]);
 
   return (
     <section
@@ -262,59 +254,46 @@ export function SpacesGallery() {
         </div>
       </div>
 
-      {/* Concentric-Squircle Frosted Glass Lightbox */}
-      <Dialog open={Boolean(activePhoto)} onOpenChange={(open) => !open && setLightboxIdx(null)}>
-        <DialogContent className="w-[min(94vw,880px)] border-white/15 bg-obsidian-elevated/84 backdrop-blur-2xl p-4 sm:p-5">
-          {activePhoto && (
-            <div>
-              <DialogTitle className="sr-only">{activePhoto.alt}</DialogTitle>
-              <DialogDescription className="sr-only">Fitbloc Gym Daraga floor photograph</DialogDescription>
+      {/* Minimal Frameless Full-Image Viewer: Portaled above header so only Photo + Close Button show */}
+      {typeof document !== 'undefined' &&
+        createPortal(
+          <AnimatePresence>
+            {activePhoto && (
+              <motion.div
+                role="dialog"
+                aria-modal="true"
+                aria-label={activePhoto.alt}
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+                onClick={() => setLightboxIdx(null)}
+                className="fixed inset-0 z-[300] flex items-center justify-center bg-obsidian/92 backdrop-blur-xl p-4 sm:p-8"
+              >
+                <button
+                  type="button"
+                  onClick={() => setLightboxIdx(null)}
+                  aria-label="Close photo"
+                  className="fixed right-4 top-4 sm:right-6 sm:top-6 z-[310] inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/25 bg-obsidian/80 text-chalk backdrop-blur-md hover:bg-chalk hover:text-obsidian active:scale-95 transition-[background-color,color,transform] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] cursor-pointer"
+                >
+                  <X className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
+                </button>
 
-              <div className="mt-10 sm:mt-8 flex h-[48vh] sm:h-[62vh] w-full items-center justify-center overflow-hidden rounded-[14px] border border-white/10 bg-obsidian/70">
-                <AnimatePresence mode="wait">
-                  <motion.img
-                    key={activePhoto.src}
-                    src={activePhoto.src}
-                    alt={activePhoto.alt}
-                    width={1080}
-                    height={1920}
-                    loading="eager"
-                    initial={{ opacity: 0, scale: 0.985 }}
-                    animate={{ opacity: 1, scale: 1 }}
-                    exit={{ opacity: 0, scale: 0.985 }}
-                    transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-                    className="h-full w-full object-contain"
-                  />
-                </AnimatePresence>
-              </div>
-
-              <div className="mt-4 flex items-center justify-between gap-4 px-1">
-                <span className="min-w-0 text-xs sm:text-sm text-zinc-200 truncate">
-                  {activePhoto.alt}
-                </span>
-                <div className="flex items-center gap-2 shrink-0">
-                  <button
-                    type="button"
-                    onClick={() => stepPhoto(-1)}
-                    aria-label="Previous photograph"
-                    className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/20 bg-white/[0.08] text-chalk backdrop-blur-md hover:bg-chalk hover:text-obsidian active:scale-95 transition-[background-color,color,transform] duration-150 cursor-pointer"
-                  >
-                    <ChevronLeft className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => stepPhoto(1)}
-                    aria-label="Next photograph"
-                    className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/20 bg-white/[0.08] text-chalk backdrop-blur-md hover:bg-chalk hover:text-obsidian active:scale-95 transition-[background-color,color,transform] duration-150 cursor-pointer"
-                  >
-                    <ChevronRight className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
-                  </button>
-                </div>
-              </div>
-            </div>
-          )}
-        </DialogContent>
-      </Dialog>
+                <motion.img
+                  src={activePhoto.src}
+                  alt={activePhoto.alt}
+                  initial={{ opacity: 0, scale: 0.96 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  exit={{ opacity: 0, scale: 0.97 }}
+                  transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
+                  onClick={(e) => e.stopPropagation()}
+                  className="max-h-[88dvh] max-w-[92vw] w-auto h-auto rounded-[14px] object-contain shadow-[0_28px_80px_rgba(0,0,0,0.85)]"
+                />
+              </motion.div>
+            )}
+          </AnimatePresence>,
+          document.body
+        )}
     </section>
   );
 }

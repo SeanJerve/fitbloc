@@ -1,28 +1,19 @@
 import * as React from 'react';
-import { AnimatePresence, MotionConfig, motion } from 'framer-motion';
+import { MotionConfig } from 'framer-motion';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Lenis from 'lenis';
-import { ArrowLeft, ArrowUpRight } from 'lucide-react';
-import { Toaster } from 'sonner';
+import { ArrowUpRight } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { FitblocMark } from '@/components/fitbloc/FitblocMark';
 import { FlagshipView } from '@/components/fitbloc/FlagshipView';
-import { ProposalView } from '@/components/fitbloc/ProposalView';
 import { FITBLOC_CONTACT } from '@/data/fitblocData';
-import { buildFitblocMessengerUrl, cn } from '@/lib/utils';
+import { cn } from '@/lib/utils';
 
 gsap.registerPlugin(ScrollTrigger);
 gsap.defaults({ ease: 'power3.out', duration: 0.85 });
 
-type AppSurface = 'flagship' | 'proposal';
-
-const MESSENGER_CTA = buildFitblocMessengerUrl(
-  'Hi Fitbloc Gym Daraga! I would like to book a free fitness assessment and ask about current membership rates.'
-);
-
 export function App() {
-  const [activeSurface, setActiveSurface] = React.useState<AppSurface>('flagship');
   const [isScrolled, setIsScrolled] = React.useState(false);
   const lenisRef = React.useRef<Lenis | null>(null);
 
@@ -64,11 +55,6 @@ export function App() {
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  React.useEffect(() => {
-    const raf = requestAnimationFrame(() => ScrollTrigger.refresh());
-    return () => cancelAnimationFrame(raf);
-  }, [activeSurface]);
-
   const scrollToTop = () => {
     if (lenisRef.current) {
       lenisRef.current.scrollTo(0, { duration: 1.1 });
@@ -76,13 +62,6 @@ export function App() {
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
   };
-
-  const switchView = (next: AppSurface) => {
-    setActiveSurface(next);
-    scrollToTop();
-  };
-
-  const isFlagship = activeSurface === 'flagship';
 
   return (
     <MotionConfig reducedMotion="user">
@@ -96,8 +75,8 @@ export function App() {
 
         <header
           className={cn(
-            'fixed inset-x-0 top-0 z-[100] no-print pt-[env(safe-area-inset-top)] transition-[background-color,border-color,padding,backdrop-filter] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]',
-            isScrolled || !isFlagship
+            'fixed inset-x-0 top-0 z-[100] pt-[env(safe-area-inset-top)] transition-[background-color,border-color,padding,backdrop-filter] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]',
+            isScrolled
               ? 'bg-obsidian/84 backdrop-blur-2xl border-b border-white/[0.08] py-2.5 sm:py-3'
               : 'bg-gradient-to-b from-obsidian/75 to-transparent border-b border-transparent py-3.5 sm:py-5'
           )}
@@ -105,77 +84,33 @@ export function App() {
           <div className="w-full px-5 sm:px-8 lg:px-14 flex items-center justify-between gap-4">
             <button
               type="button"
-              onClick={() => {
-                if (!isFlagship) switchView('flagship');
-                else scrollToTop();
-              }}
+              onClick={scrollToTop}
               aria-label="Fitbloc Gym Daraga home"
-              className="flex items-center min-h-[44px] min-w-[44px] cursor-pointer text-chalk hover:opacity-80 active:scale-95 transition-[opacity,transform] duration-150"
+              className="flex items-center min-h-[44px] min-w-[44px] cursor-pointer text-chalk hover:opacity-80 active:scale-95 transition-[opacity,transform] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]"
             >
               <FitblocMark className="h-7 sm:h-8 w-auto text-chalk" />
             </button>
 
             <div className="flex items-center gap-2 sm:gap-3">
-              {isFlagship ? (
-                <>
-                  <a
-                    href={FITBLOC_CONTACT.phoneHref}
-                    className="hidden lg:inline-flex items-center px-2.5 font-mono text-xs tracking-[0.06em] text-zinc-400 hover:text-chalk transition-colors tabular-nums min-h-[44px]"
-                  >
-                    {FITBLOC_CONTACT.phoneDisplay}
-                  </a>
-                  <Button asChild variant="white" size="sm" className="px-4 sm:px-5 text-xs sm:text-[13px]">
-                    <a href={MESSENGER_CTA} target="_blank" rel="noopener noreferrer">
-                      Book Visit
-                      <ArrowUpRight className="h-3.5 w-3.5 hidden sm:inline" strokeWidth={2} aria-hidden="true" />
-                    </a>
-                  </Button>
-                </>
-              ) : (
-                <Button variant="glass" size="sm" onClick={() => switchView('flagship')}>
-                  <ArrowLeft className="h-3.5 w-3.5" strokeWidth={1.75} aria-hidden="true" />
-                  Website
-                </Button>
-              )}
+              <a
+                href={FITBLOC_CONTACT.phoneHref}
+                className="hidden lg:inline-flex items-center px-2.5 font-mono text-xs tracking-[0.06em] text-zinc-400 hover:text-chalk transition-colors duration-300 tabular-nums min-h-[44px]"
+              >
+                {FITBLOC_CONTACT.phoneDisplay}
+              </a>
+              <Button asChild variant="white" size="sm" className="px-4 sm:px-5 text-xs sm:text-[13px]">
+                <a href={FITBLOC_CONTACT.facebook} target="_blank" rel="noopener noreferrer">
+                  Book Visit
+                  <ArrowUpRight className="h-3.5 w-3.5 hidden sm:inline" strokeWidth={2} aria-hidden="true" />
+                </a>
+              </Button>
             </div>
           </div>
         </header>
 
         <main id="main" className="flex-1">
-          <AnimatePresence mode="wait">
-            <motion.div
-              key={activeSurface}
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
-            >
-              {activeSurface === 'flagship' && (
-                <FlagshipView onSwitchView={switchView} onScrollTop={scrollToTop} />
-              )}
-              {activeSurface === 'proposal' && <ProposalView onSwitchView={switchView} />}
-            </motion.div>
-          </AnimatePresence>
+          <FlagshipView />
         </main>
-
-        {!isFlagship && (
-          <footer className="border-t border-white/[0.07] bg-obsidian py-10 no-print">
-            <div className="w-full px-5 sm:px-8 lg:px-14 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-              <FitblocMark className="h-7 w-auto text-chalk" />
-              <Button variant="glass" size="sm" onClick={() => switchView('flagship')}>
-                Back to Flagship Website
-              </Button>
-            </div>
-          </footer>
-        )}
-
-        <Toaster
-          theme="dark"
-          position="bottom-right"
-          toastOptions={{
-            className: 'border border-white/15 bg-obsidian-elevated text-zinc-100',
-          }}
-        />
       </div>
     </MotionConfig>
   );
