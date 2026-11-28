@@ -199,14 +199,14 @@ export function FlagshipView({ onSwitchView, onScrollTop }: FlagshipViewProps) {
       {/* 2. AUTOPLAY VIGNETTE VIDEO + FLOATING FEATURES + SLIDING (MOBILE/TABLET) / ORBITAL (DESKTOP) TESTIMONIALS */}
       <TourCinema />
 
-      {/* 3. INCLUDED IN MEMBERSHIP (UNMASKED BELOW TESTIMONIES, ABOVE GALLERY) */}
-      <section id="amenities" className="relative z-10 pt-12 sm:pt-16 lg:pt-24 pb-20 sm:pb-24 lg:pb-28 bg-transparent">
+      {/* 3. INCLUDED IN MEMBERSHIP (CLEAR BUFFER BELOW DESKTOP ORBITAL TESTIMONIALS, ABOVE GALLERY) */}
+      <section id="amenities" className="relative z-10 pt-12 sm:pt-16 lg:pt-48 xl:pt-52 pb-20 sm:pb-24 lg:pb-28 bg-transparent">
         <div className="mx-auto max-w-[1140px] px-5 sm:px-8 text-center">
           <h2 className="font-display text-2xl sm:text-4xl font-semibold tracking-[-0.03em] text-chalk">
             Included in every membership.
           </h2>
 
-          <div className="mt-8 sm:mt-10 flex flex-wrap items-center justify-center gap-x-2.5 sm:gap-x-5 gap-y-1.5 sm:gap-y-3">
+          <div className="mt-10 sm:mt-12 flex flex-wrap items-center justify-center gap-x-2.5 sm:gap-x-5 gap-y-2 sm:gap-y-3.5">
             {AMENITIES.map((perk, idx) => {
               const isActive = idx === activePerkIdx;
               return (

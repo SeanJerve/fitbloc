@@ -215,7 +215,7 @@ export function TourCinema() {
     <section
       ref={sectionRef}
       id="tour"
-      className="relative z-20 pt-4 sm:pt-8 lg:pt-28 pb-16 sm:pb-24 lg:pb-32 bg-transparent overflow-x-clip overflow-y-visible"
+      className="relative z-20 pt-4 sm:pt-8 lg:pt-28 pb-16 sm:pb-24 lg:pb-40 bg-transparent overflow-x-clip overflow-y-visible"
     >
       {/* COMPACT & TABLET (< LG) SMOOTHLY SLIDING GOOGLE REVIEWS MARQUEE */}
       <div
