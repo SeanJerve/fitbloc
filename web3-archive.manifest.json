@@ -1,0 +1,251 @@
+{
+  "schema": "dev-squad-web3-archive/v1",
+  "project": "fitbloc-web",
+  "timestamp": "2026-11-25T10:05:05.121Z",
+  "merkleRootSha256": "0x09f6bc1c910a6d299a68644ada5a33fc4b563d6ea5683447a822394e1860cf94",
+  "ipfsCidV1Preview": "bafkreicfaahjekbsmaagrk2lozaetwpw6ladrhqci5thhgz5q",
+  "totalFilesAnchored": 45,
+  "recommendedChains": [
+    "Base Mainnet (8453)",
+    "Polygon POS (137)",
+    "Arbitrum One (42161)",
+    "Arweave Permaweb"
+  ],
+  "recommendedLibraries": {
+    "viem": "^2.21.0",
+    "wagmi": "^2.12.0",
+    "@tanstack/react-query": "^5.59.0",
+    "@irys/sdk": "^0.2.10",
+    "pinata": "^1.5.0",
+    "helia": "^5.0.0",
+    "@helia/unixfs": "^4.0.0",
+    "@ethereum-attestation-service/eas-sdk": "^2.4.0"
+  },
+  "files": [
+    {
+      "path": "components.json",
+      "size": 426,
+      "sha256": "6e94b7742765792c58b51aed1d98e78988ef468a8906f7bb723417f98f2b29e3"
+    },
+    {
+      "path": "index.html",
+      "size": 3402,
+      "sha256": "c64abfc7cc69ad231eaf60ac1eecc8ce384735bd718b53237cbd520b8d2f988d"
+    },
+    {
+      "path": "package.json",
+      "size": 988,
+      "sha256": "39c7ddeddd5c6609db3b1e473797c00a0534a6435f10f36a0c13bfc8f470f6ce"
+    },
+    {
+      "path": "pnpm-lock.yaml",
+      "size": 76885,
+      "sha256": "abe3db59860ff90d83c61a78b206d3aaeff13da7fc748f2211297359933b0d41"
+    },
+    {
+      "path": "public/assets/img/cable.webp",
+      "size": 102786,
+      "sha256": "76cf19f5572ce3d492d48e132ab2156cbb6058850536c7e66286852868c7f065"
+    },
+    {
+      "path": "public/assets/img/dumbbells.webp",
+      "size": 120012,
+      "sha256": "500cfe688f43d1422cabeee3a6d1a2a7fcb95164072585808e3ace14c3265193"
+    },
+    {
+      "path": "public/assets/img/functional.webp",
+      "size": 97004,
+      "sha256": "98b3ff28afa637f20db0296fe026a8fbe54a77a3397da5d24fe26f40b6be540e"
+    },
+    {
+      "path": "public/assets/img/kettlebells.webp",
+      "size": 115038,
+      "sha256": "e4675da4585e637c26527528b2acd66a529b7c6a9ebea6432e0d25666ccbfbdc"
+    },
+    {
+      "path": "public/assets/img/legpress.webp",
+      "size": 108232,
+      "sha256": "76f46e1dfb1dea1b90effb88e92dde089edd4c84f20ea3d771bc3dfc342dd8b9"
+    },
+    {
+      "path": "public/assets/img/lockers.webp",
+      "size": 41734,
+      "sha256": "57244af84eaada49bb26650134e914eee17fc4b5afd7e9bd4def0fb2b212f983"
+    },
+    {
+      "path": "public/assets/img/logo_wall.webp",
+      "size": 36264,
+      "sha256": "07c531f5e3d1145eb8eaa531cf342dfd77dd77cc55731b3ac26f0993d5c8eef1"
+    },
+    {
+      "path": "public/assets/img/og-cover.jpg",
+      "size": 96778,
+      "sha256": "94324899283ec0c202dbd5cfed2f5ac51b55277d6ac8981b02110ef2c28dd545"
+    },
+    {
+      "path": "public/assets/img/press.webp",
+      "size": 54556,
+      "sha256": "a7852c8507f375596cc0bbac33524d9d5519dff7c8d38c2e86e6735374b54a8c"
+    },
+    {
+      "path": "public/assets/img/rack.webp",
+      "size": 137214,
+      "sha256": "d7f2a7cca72800c87ba618fd7b5260e9d3f75aade81b4937a3d0cfe71ec26afe"
+    },
+    {
+      "path": "public/assets/img/sign.webp",
+      "size": 33196,
+      "sha256": "e6d6e9297fd4a9f214408378b4662a689c25f4f83ab256edb53359e7f593250b"
+    },
+    {
+      "path": "public/assets/img/treadmills.webp",
+      "size": 84416,
+      "sha256": "bf4bd7dd82c3cda2a86d60b071e1d1df5da9f5e1c449b4da9bfd9209e7092e88"
+    },
+    {
+      "path": "public/assets/img/wide.webp",
+      "size": 104964,
+      "sha256": "93596e0d04b28462f063ef6ce41519b2be4085fe94c081038008c94b920b5125"
+    },
+    {
+      "path": "public/assets/img/wide2.webp",
+      "size": 91038,
+      "sha256": "3ffe1320d0dfc9723aa53818714a2dc04f29a4131a2622a9e3596129fff89b88"
+    },
+    {
+      "path": "public/assets/img/wide3.webp",
+      "size": 190566,
+      "sha256": "b19a943a8bd690d69958ad5595d9b873b28b75812d174f0bcb047c229bc4f300"
+    },
+    {
+      "path": "public/assets/logo-mark.svg",
+      "size": 300,
+      "sha256": "66fc7e3659ebc2ded95931e62105b4a961168603add1bc22d1889b1b0a8dd443"
+    },
+    {
+      "path": "public/assets/video/tour.mp4",
+      "size": 3004569,
+      "sha256": "7d7436a0797ba3719796a55924ed213720a5a296c0fb5a2857250a453dbb6544"
+    },
+    {
+      "path": "public/favicon.svg",
+      "size": 381,
+      "sha256": "bc02a1dab9604e9e25458a2118985fcadde9d4239d1e5a5d6e97b6c45a928456"
+    },
+    {
+      "path": "public/llms.txt",
+      "size": 2733,
+      "sha256": "86e074c6cb4a48c5f3d3e5357c9a98f0cc3e7c38cc7ba7a8d1bbce123b76bfcf"
+    },
+    {
+      "path": "src/App.tsx",
+      "size": 13086,
+      "sha256": "a5bd6348d334aa47c8f1400b0f6f1b1e72f5296bba0c6ce497504a09b27fbb81"
+    },
+    {
+      "path": "src/components/fitbloc/AdminView.tsx",
+      "size": 8221,
+      "sha256": "c64c78d7711307638b7bf701eb58a34476e72f647846b70153da8688ad681dc6"
+    },
+    {
+      "path": "src/components/fitbloc/FitblocMark.tsx",
+      "size": 543,
+      "sha256": "8b549bea2cb861d11cdacfc75437d8dcadd2f640f74dc95aa1d74327c67b54da"
+    },
+    {
+      "path": "src/components/fitbloc/FlagshipView.tsx",
+      "size": 28508,
+      "sha256": "6ae6fde2f6a3d3f7c11cd07e97ead5a50d958ebdf71c73107bdcd20b6f096c4d"
+    },
+    {
+      "path": "src/components/fitbloc/FloorDeck.tsx",
+      "size": 2757,
+      "sha256": "f92693db793b076aa3e99ec5a8118f61049d56b8a6f42c1281cf6cadd18bb89d"
+    },
+    {
+      "path": "src/components/fitbloc/PortalView.tsx",
+      "size": 7624,
+      "sha256": "381355d5dc89d1905e20419265e865d47fb45fc8e900387b9fef70b72b732d94"
+    },
+    {
+      "path": "src/components/fitbloc/ProposalView.tsx",
+      "size": 23948,
+      "sha256": "745343d27d3ac2aee84d4ee543f430a1b33fb480c3684b2588d51a705813f926"
+    },
+    {
+      "path": "src/components/fitbloc/SpacesGallery.tsx",
+      "size": 7208,
+      "sha256": "24d8c160931a33934033bb1050839a714c6b10de0da4983903bfd580fec5c0a4"
+    },
+    {
+      "path": "src/components/fitbloc/TourCinema.tsx",
+      "size": 8801,
+      "sha256": "126ecbd9fce4e86e7ede2268102cb67bde303a785c0debef97e1bdea6ab8c1fb"
+    },
+    {
+      "path": "src/components/ui/accordion.tsx",
+      "size": 1999,
+      "sha256": "25234723e8e245a54c83e87a7915599f3ca1a688b02de187184b57fb28203f42"
+    },
+    {
+      "path": "src/components/ui/button.tsx",
+      "size": 2145,
+      "sha256": "4ad2749f95c67ff4a60c9cb0a544f3679db266fc97951200a8ca66305000ea8a"
+    },
+    {
+      "path": "src/components/ui/dialog.tsx",
+      "size": 2814,
+      "sha256": "08cdb691a5d124cf2afec7160780d31d42344ac8bb85718aa341565b8e85c803"
+    },
+    {
+      "path": "src/components/ui/input.tsx",
+      "size": 955,
+      "sha256": "5516f7170edbb993a6141c3bac1a0d7a07e2ff70419d40dab650b19f74e14cdd"
+    },
+    {
+      "path": "src/components/ui/slider.tsx",
+      "size": 1109,
+      "sha256": "5c9834812da0b7d98a97da55c9de886e0179cee50b55c473f0bbff65b1b72e4f"
+    },
+    {
+      "path": "src/components/ui/spotlight-card.tsx",
+      "size": 2464,
+      "sha256": "640632c777e711552791aadefe4027fe5b1bfb502d96b29cb1068b93b3620b04"
+    },
+    {
+      "path": "src/data/fitblocData.ts",
+      "size": 12613,
+      "sha256": "24ada0ca84ee75e1beee3fc0534c67624ea48cb7eaf9298d49cbddc9d2aa5a73"
+    },
+    {
+      "path": "src/index.css",
+      "size": 3331,
+      "sha256": "7f99e6d1da77c2d4d26ce02d7b03186aff155acc705e821d2647a40e4bb4019a"
+    },
+    {
+      "path": "src/lib/utils.ts",
+      "size": 2736,
+      "sha256": "490746c9272795b7fccbb36fa8c8d205c86f769d1d9344091179207d4151338a"
+    },
+    {
+      "path": "src/main.tsx",
+      "size": 338,
+      "sha256": "d6573de972e42d22c76b60b80f056621a97eb0f4101ce025ac96a9991eff6f48"
+    },
+    {
+      "path": "tsconfig.json",
+      "size": 576,
+      "sha256": "4a07fb66f94e2cc142464bd1cce1f0b41d53096e698d45d7e12bbf3f6fd710ed"
+    },
+    {
+      "path": "tsconfig.tsbuildinfo",
+      "size": 660,
+      "sha256": "405e08ea2af78406ee70cc03c72cf3bd01adc7819ee16e59a31c219298c79f64"
+    },
+    {
+      "path": "vite.config.ts",
+      "size": 750,
+      "sha256": "e13f7892bce08d790152b655a7f695a1f34d01e24b197b71320be85643dcda62"
+    }
+  ]
+}

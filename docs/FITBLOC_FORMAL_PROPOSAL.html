@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Formal Web Architecture Proposal | Fitbloc Gym Daraga × Saentax</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --ink: #0a0a0c;
+        --ink-muted: #4b4e57;
+        --ink-subtle: #6f7380;
+        --paper: #fafaf9;
+        --surface: #f2f2ef;
+        --border: #dcdcd6;
+        --obsidian: #0c0d11;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        background: #e9e9e5;
+        color: var(--ink);
+        font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+        font-size: 14px;
+        line-height: 1.6;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      .toolbar {
+        position: sticky;
+        top: 0;
+        z-index: 50;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        padding: 12px 24px;
+        background: var(--obsidian);
+        color: #f4f4f5;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      }
+
+      .toolbar-meta {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 12px;
+        color: #a1a1aa;
+      }
+
+      .toolbar-btn {
+        appearance: none;
+        border: 1px solid #f7f7f8;
+        background: #f7f7f8;
+        color: #050507;
+        font-family: inherit;
+        font-size: 13px;
+        font-weight: 600;
+        padding: 10px 18px;
+        border-radius: 999px;
+        cursor: pointer;
+        min-height: 44px;
+      }
+
+      .toolbar-btn:hover {
+        background: #e5e5e8;
+      }
+
+      .sheet {
+        max-width: 920px;
+        margin: 32px auto;
+        background: var(--paper);
+        border: 1px solid var(--border);
+        padding: 56px 64px;
+      }
+
+      .doc-header {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 24px;
+        padding-bottom: 28px;
+        border-bottom: 2px solid var(--ink);
+      }
+
+      .brand-lockup {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+      }
+
+      .brand-mark {
+        width: 38px;
+        height: 38px;
+        color: var(--ink);
+        flex-shrink: 0;
+      }
+
+      .doc-title {
+        margin: 0;
+        font-family: "Archivo", sans-serif;
+        font-size: 28px;
+        font-weight: 700;
+        letter-spacing: -0.03em;
+        line-height: 1.1;
+      }
+
+      .doc-subtitle {
+        margin: 4px 0 0;
+        font-size: 13px;
+        color: var(--ink-muted);
+      }
+
+      .ref-block {
+        text-align: right;
+        font-family: "JetBrains Mono", monospace;
+        font-size: 11.5px;
+        color: var(--ink-muted);
+        line-height: 1.65;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .ref-block strong {
+        color: var(--ink);
+      }
+
+      .meta-grid {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 0;
+        margin-top: 24px;
+        border: 1px solid var(--border);
+        background: #ffffff;
+      }
+
+      .meta-cell {
+        padding: 14px 16px;
+        border-right: 1px solid var(--border);
+      }
+
+      .meta-cell:last-child {
+        border-right: 0;
+      }
+
+      .meta-label {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 10px;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        color: var(--ink-subtle);
+      }
+
+      .meta-value {
+        margin-top: 4px;
+        font-family: "Archivo", sans-serif;
+        font-size: 14px;
+        font-weight: 700;
+        color: var(--ink);
+      }
+
+      .meta-sub {
+        margin-top: 2px;
+        font-size: 11.5px;
+        color: var(--ink-muted);
+      }
+
+      section {
+        margin-top: 34px;
+      }
+
+      .section-num {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 11px;
+        color: var(--ink-subtle);
+        margin-bottom: 4px;
+      }
+
+      h2 {
+        margin: 0 0 12px;
+        font-family: "Archivo", sans-serif;
+        font-size: 20px;
+        font-weight: 700;
+        letter-spacing: -0.025em;
+        padding-bottom: 8px;
+        border-bottom: 1px solid var(--border);
+      }
+
+      p {
+        margin: 0 0 12px;
+        color: var(--ink-muted);
+      }
+
+      p strong {
+        color: var(--ink);
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 12px;
+        font-size: 13px;
+      }
+
+      th,
+      td {
+        padding: 10px 12px;
+        text-align: left;
+        vertical-align: top;
+        border: 1px solid var(--border);
+      }
+
+      th {
+        background: var(--surface);
+        font-family: "Archivo", sans-serif;
+        font-weight: 600;
+        color: var(--ink);
+      }
+
+      .num {
+        font-family: "JetBrains Mono", monospace;
+        font-variant-numeric: tabular-nums;
+        text-align: right;
+        white-space: nowrap;
+      }
+
+      .recommended-col {
+        background: #f5f5f2;
+      }
+
+      .price-row td {
+        font-family: "Archivo", sans-serif;
+        font-size: 16px;
+        font-weight: 700;
+        color: var(--ink);
+        background: #ffffff;
+      }
+
+      .sprint-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 14px;
+        margin-top: 12px;
+      }
+
+      .sprint-card {
+        border: 1px solid var(--border);
+        background: #ffffff;
+        padding: 16px;
+      }
+
+      .sprint-phase {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 11px;
+        color: var(--ink-subtle);
+      }
+
+      .sprint-card h3 {
+        margin: 6px 0 10px;
+        font-family: "Archivo", sans-serif;
+        font-size: 15px;
+        font-weight: 700;
+        color: var(--ink);
+      }
+
+      .sprint-card ul {
+        margin: 0;
+        padding-left: 16px;
+        color: var(--ink-muted);
+        font-size: 12.5px;
+      }
+
+      .sprint-card li {
+        margin-bottom: 6px;
+      }
+
+      .terms-box {
+        border: 1px solid var(--border);
+        background: var(--surface);
+        padding: 18px 20px;
+      }
+
+      .terms-box ul {
+        margin: 0;
+        padding-left: 18px;
+        color: var(--ink-muted);
+      }
+
+      .terms-box li {
+        margin-bottom: 8px;
+      }
+
+      .tier-check-row {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 12px;
+        margin: 14px 0 24px;
+      }
+
+      .tier-check {
+        display: flex;
+        align-items: flex-start;
+        gap: 10px;
+        border: 1px solid var(--border);
+        background: #ffffff;
+        padding: 12px;
+        font-size: 12.5px;
+      }
+
+      .checkbox-box {
+        width: 15px;
+        height: 15px;
+        border: 1.5px solid var(--ink);
+        margin-top: 2px;
+        flex-shrink: 0;
+      }
+
+      .sign-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 36px;
+        margin-top: 24px;
+      }
+
+      .sign-line {
+        height: 44px;
+        border-bottom: 1.5px solid var(--ink);
+        margin-bottom: 8px;
+      }
+
+      .sign-label {
+        font-size: 12.5px;
+        color: var(--ink);
+        font-weight: 600;
+      }
+
+      .sign-sub {
+        font-size: 11.5px;
+        color: var(--ink-muted);
+      }
+
+      .footnote {
+        margin-top: 10px;
+        font-size: 11.5px;
+        color: var(--ink-subtle);
+      }
+
+      @media (max-width: 780px) {
+        .sheet {
+          margin: 0;
+          padding: 28px 20px;
+          border: 0;
+        }
+        .doc-header {
+          flex-direction: column;
+        }
+        .ref-block {
+          text-align: left;
+        }
+        .meta-grid,
+        .sprint-grid,
+        .tier-check-row,
+        .sign-grid {
+          grid-template-columns: 1fr;
+        }
+        .meta-cell {
+          border-right: 0;
+          border-bottom: 1px solid var(--border);
+        }
+        .meta-cell:last-child {
+          border-bottom: 0;
+        }
+      }
+
+      @media print {
+        @page {
+          size: A4;
+          margin: 14mm;
+        }
+        html,
+        body {
+          background: #ffffff;
+          font-size: 11.5px;
+        }
+        .toolbar {
+          display: none !important;
+        }
+        .sheet {
+          max-width: none;
+          margin: 0;
+          padding: 0;
+          border: 0;
+          background: #ffffff;
+        }
+        section {
+          break-inside: avoid;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="toolbar">
+      <div class="toolbar-meta">PROPOSAL REF: FITBLOC-2026-01 · FITBLOC GYM DARAGA × SAENTAX</div>
+      <button type="button" class="toolbar-btn" onclick="window.print()">Print / Save Formal PDF</button>
+    </div>
+
+    <main class="sheet">
+      <header class="doc-header">
+        <div class="brand-lockup">
+          <svg viewBox="37 44.5 126 130" class="brand-mark" aria-hidden="true">
+            <g fill="currentColor" stroke="currentColor" stroke-width="3" stroke-linejoin="round">
+              <polygon points="98,47.5 159.5,47.5 144,77.5 80,77.5" />
+              <polygon points="40,72.5 83,72.5 96.5,99 55,99" />
+              <polygon points="92,95 133,95 89.5,171 70.5,138" />
+            </g>
+          </svg>
+          <div>
+            <h1 class="doc-title">Web Architecture &amp; Conversion Proposal</h1>
+            <p class="doc-subtitle">Prepared exclusively for Fitbloc Gym Daraga, Albay</p>
+          </div>
+        </div>
+        <div class="ref-block">
+          <div><strong>Reference:</strong> FITBLOC-2026-01</div>
+          <div><strong>Date:</strong> November 28, 2026</div>
+          <div><strong>Validity:</strong> 30 Calendar Days</div>
+        </div>
+      </header>
+
+      <div class="meta-grid">
+        <div class="meta-cell">
+          <div class="meta-label">Prepared For</div>
+          <div class="meta-value">Fitbloc Gym Daraga</div>
+          <div class="meta-sub">2/F Doña Maria Bldg., Brgy. Tagas</div>
+        </div>
+        <div class="meta-cell">
+          <div class="meta-label">Prepared By</div>
+          <div class="meta-value">Sean Jerve Rebancos</div>
+          <div class="meta-sub">Full-Stack Systems Architect, Saentax</div>
+        </div>
+        <div class="meta-cell">
+          <div class="meta-label">Edge Hosting</div>
+          <div class="meta-value">₱0 / month</div>
+          <div class="meta-sub">Vercel Global Edge CDN + SSL</div>
+        </div>
+        <div class="meta-cell">
+          <div class="meta-label">Delivery Window</div>
+          <div class="meta-value">3 to 14 Days</div>
+          <div class="meta-sub">Interactive preview ready today</div>
+        </div>
+      </div>
+
+      <section>
+        <div class="section-num">SECTION 01</div>
+        <h2>Executive Summary</h2>
+        <p>
+          Fitbloc Gym already sets the physical benchmark in Daraga, Albay: a fully air-conditioned commercial strength floor with ceiling fans, biometric Face ID entry, well-maintained machines, twelve included member amenities, and a <strong>5.0-star rating across 33 verified Google Maps reviews</strong>.
+        </p>
+        <p>
+          Despite that operational quality, prospective members searching Google or AI assistants for a commercial gym in Daraga currently hit social feeds instead of an owned, search-indexed website, while reception answers repetitive inquiries on hours, location, and first-visit assessments. This proposal establishes a fixed-fee path to launch Fitbloc’s dedicated flagship site, streamline Messenger bookings, and optionally add digital member pass and reception infrastructure at <strong>₱0/month recurring hosting cost</strong>.
+        </p>
+      </section>
+
+      <section>
+        <div class="section-num">SECTION 02</div>
+        <h2>Digital Presence &amp; Conversion Audit</h2>
+        <table>
+          <thead>
+            <tr>
+              <th style="width: 19%">Audit Area</th>
+              <th style="width: 27%">Current State</th>
+              <th style="width: 27%">Business Impact</th>
+              <th style="width: 27%">Engineered Solution</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Search &amp; AI Discovery</strong></td>
+              <td>No dedicated domain indexed for local Daraga/Albay gym queries.</td>
+              <td>High-intent searchers default to third-party listings or competing pages.</td>
+              <td>Owned flagship website with ExerciseGym JSON-LD, sitemap.xml, and /llms.txt AI manifest.</td>
+            </tr>
+            <tr>
+              <td><strong>Visual Floor Trust</strong></td>
+              <td>Equipment photos, Face ID perks, and hours are scattered across feeds.</td>
+              <td>First-time visitors hesitate before walking up to 2/F Doña Maria Building.</td>
+              <td>Chaptered 28-second floor walkthrough, interactive equipment gallery, and live verified 5.0★ reviews.</td>
+            </tr>
+            <tr>
+              <td><strong>Front-Desk Friction</strong></td>
+              <td>Manual back-and-forth Messenger replies for hours, parking, and visits.</td>
+              <td>Delayed replies during 5:00 PM–9:00 PM peak hours lower conversion.</td>
+              <td>Live Asia/Manila 12-hour schedule, monochrome map, and 1-tap pre-filled Messenger booking link.</td>
+            </tr>
+            <tr>
+              <td><strong>Pass &amp; E-Wallet Flow</strong></td>
+              <td>Manual walk-in tracking and GCash/Maya screenshot checks at peak rush.</td>
+              <td>Reception bottlenecks for students, transient lifters, and renewals.</td>
+              <td>Optional Tier 2 Digital Member Pass Portal &amp; Tier 3 Staff Console with RA 10173 PII masking.</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section>
+        <div class="section-num">SECTION 03</div>
+        <h2>Scope of Work &amp; Investment Schedule (PHP)</h2>
+        <p>All tiers are structured as <strong>one-time project fees</strong> with zero mandatory monthly agency retainers.</p>
+        <table>
+          <thead>
+            <tr>
+              <th style="width: 43%">Deliverable / Capability</th>
+              <th style="width: 19%; text-align: right">Tier 1<br />Flagship Site</th>
+              <th class="recommended-col" style="width: 19%; text-align: right">Tier 2 (Recommended)<br />Pass &amp; Portal</th>
+              <th style="width: 19%; text-align: right">Tier 3<br />Operations Suite</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="price-row">
+              <td>One-Time Investment (PHP)</td>
+              <td class="num">₱15,000</td>
+              <td class="num recommended-col">₱35,000</td>
+              <td class="num">₱65,000</td>
+            </tr>
+            <tr>
+              <td>Delivery Timeline</td>
+              <td class="num">3–5 Days</td>
+              <td class="num recommended-col">7–10 Days</td>
+              <td class="num">12–14 Days</td>
+            </tr>
+            <tr>
+              <td>Custom React + TypeScript + GSAP/Lenis Flagship Site</td>
+              <td class="num">Included</td>
+              <td class="num recommended-col">Included</td>
+              <td class="num">Included</td>
+            </tr>
+            <tr>
+              <td>28s Chaptered Floor Walkthrough &amp; Interactive Gallery</td>
+              <td class="num">Included</td>
+              <td class="num recommended-col">Included</td>
+              <td class="num">Included</td>
+            </tr>
+            <tr>
+              <td>Live 12-Hr PHT Schedule, Monochrome Map &amp; 1-Tap Messenger</td>
+              <td class="num">Included</td>
+              <td class="num recommended-col">Included</td>
+              <td class="num">Included</td>
+            </tr>
+            <tr>
+              <td>Local SEO (ExerciseGym JSON-LD, Sitemap, /llms.txt) + Domain Setup*</td>
+              <td class="num">Included</td>
+              <td class="num recommended-col">Included</td>
+              <td class="num">Included</td>
+            </tr>
+            <tr>
+              <td>Digital Member Pass Portal &amp; Assessment Booking Sync</td>
+              <td class="num">—</td>
+              <td class="num recommended-col">Included</td>
+              <td class="num">Included</td>
+            </tr>
+            <tr>
+              <td>GCash &amp; Maya Reference Pre-Check + Official Rate Matrix</td>
+              <td class="num">—</td>
+              <td class="num recommended-col">Included</td>
+              <td class="num">Included</td>
+            </tr>
+            <tr>
+              <td>Staff Reception Console, Pass Lookup &amp; Live Occupancy</td>
+              <td class="num">—</td>
+              <td class="num recommended-col">—</td>
+              <td class="num">Included</td>
+            </tr>
+            <tr>
+              <td>Supabase PostgreSQL RLS Database (RA 10173 Masked) &amp; Coach Booking</td>
+              <td class="num">—</td>
+              <td class="num recommended-col">—</td>
+              <td class="num">Included</td>
+            </tr>
+            <tr>
+              <td>On-Site Staff Walkthrough at 2/F Doña Maria Building</td>
+              <td class="num">—</td>
+              <td class="num recommended-col">Optional</td>
+              <td class="num">Included</td>
+            </tr>
+            <tr>
+              <td>Post-Launch Technical Support &amp; Warranty</td>
+              <td class="num">14 Days</td>
+              <td class="num recommended-col">30 Days</td>
+              <td class="num">30 Days</td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="footnote">
+          *Custom domain registration (e.g., fitblocgym.ph or fitblocgym.com, approx. ₱700–₱2,000/year) is billed directly to Fitbloc Gym so management retains 100% ownership.
+        </p>
+      </section>
+
+      <section>
+        <div class="section-num">SECTION 04</div>
+        <h2>14-Day Sprint Execution Schedule</h2>
+        <div class="sprint-grid">
+          <div class="sprint-card">
+            <div class="sprint-phase">SPRINT 01 · DAYS 1–3</div>
+            <h3>Flagship Launch &amp; Local SEO</h3>
+            <ul>
+              <li>Lock final club copy, rate inquiries, and domain DNS configuration.</li>
+              <li>Deploy production build to Vercel global CDN with SSL &amp; security headers.</li>
+              <li>Verify Google Business Profile link, JSON-LD schema, and Search Console indexing.</li>
+            </ul>
+          </div>
+          <div class="sprint-card">
+            <div class="sprint-phase">SPRINT 02 · DAYS 4–8 (TIER 2)</div>
+            <h3>Member Pass &amp; E-Wallet Flow</h3>
+            <ul>
+              <li>Launch Member Pass Portal synced to website assessment inquiries.</li>
+              <li>Wire GCash/Maya reference pre-check and active Monthly/Student/Walk-In rates.</li>
+              <li>Complete mobile QA across iOS Safari and Android Chrome viewports.</li>
+            </ul>
+          </div>
+          <div class="sprint-card">
+            <div class="sprint-phase">SPRINT 03 · DAYS 9–14 (TIER 3)</div>
+            <h3>Staff Operations &amp; Handover</h3>
+            <ul>
+              <li>Deploy Staff Reception Console with live check-in logs &amp; floor capacity.</li>
+              <li>Enforce PostgreSQL Row-Level Security and RA 10173 PII masking rules.</li>
+              <li>Conduct on-site staff training at Doña Maria Building &amp; initiate 30-day warranty.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <div class="section-num">SECTION 05</div>
+        <h2>Conservative Payback &amp; ROI Projection</h2>
+        <p>Modeled conservatively at <strong>₱150 average net value per captured digital walk-in or converted member inquiry</strong>.</p>
+        <table>
+          <thead>
+            <tr>
+              <th>Growth Scenario</th>
+              <th class="num">Digital Visits / Mo</th>
+              <th class="num">Monthly Lift</th>
+              <th class="num">Annualized Impact</th>
+              <th class="num">Tier 1 Payback</th>
+              <th class="num">Tier 2 Payback</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Conservative Baseline</td>
+              <td class="num">40</td>
+              <td class="num">₱6,000</td>
+              <td class="num">₱72,000</td>
+              <td class="num">2.5 mo</td>
+              <td class="num">5.8 mo</td>
+            </tr>
+            <tr>
+              <td><strong>Expected (Daraga / BU Corridor)</strong></td>
+              <td class="num"><strong>90</strong></td>
+              <td class="num"><strong>₱13,500</strong></td>
+              <td class="num"><strong>₱162,000</strong></td>
+              <td class="num"><strong>1.1 mo</strong></td>
+              <td class="num"><strong>2.6 mo</strong></td>
+            </tr>
+            <tr>
+              <td>Peak Season Growth</td>
+              <td class="num">150</td>
+              <td class="num">₱22,500</td>
+              <td class="num">₱270,000</td>
+              <td class="num">0.7 mo</td>
+              <td class="num">1.6 mo</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section>
+        <div class="section-num">SECTION 06</div>
+        <h2>Commercial Terms, Ownership &amp; Data Privacy</h2>
+        <div class="terms-box">
+          <ul>
+            <li><strong>Payment Milestones:</strong> 50% down payment upon written approval to begin Sprint 1; 50% final balance upon verified live deployment and walkthrough. Payable via Bank Transfer, GCash, Maya, or Cash.</li>
+            <li><strong>100% Ownership Transfer:</strong> Upon final settlement, Fitbloc Gym owns 100% of the custom source code, GitHub repository, media assets, and connected domain.</li>
+            <li><strong>Philippine Data Privacy Act (RA 10173):</strong> All member/guest phone numbers and e-wallet reference codes are automatically masked (<code>09XX-***-**XX</code>) with zero unmasked personal records stored in public browser storage.</li>
+            <li><strong>Warranty &amp; Revisions:</strong> Includes up to two (2) structured design/copy revision cycles prior to launch plus 14–30 days complimentary technical support post-launch.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section>
+        <div class="section-num">SECTION 07</div>
+        <h2>Formal Acceptance &amp; Project Kickoff</h2>
+        <p>Select the approved package tier below and sign to authorize Sprint 1 kickoff under Proposal Reference <strong>FITBLOC-2026-01</strong>.</p>
+
+        <div class="tier-check-row">
+          <div class="tier-check">
+            <span class="checkbox-box" aria-hidden="true"></span>
+            <div><strong>Tier 1 — Flagship Website</strong><br />₱15,000 · 3–5 Days</div>
+          </div>
+          <div class="tier-check">
+            <span class="checkbox-box" aria-hidden="true"></span>
+            <div><strong>Tier 2 — Pass &amp; Member Portal</strong><br />₱35,000 · 7–10 Days</div>
+          </div>
+          <div class="tier-check">
+            <span class="checkbox-box" aria-hidden="true"></span>
+            <div><strong>Tier 3 — Operations Suite</strong><br />₱65,000 · 12–14 Days</div>
+          </div>
+        </div>
+
+        <div class="sign-grid">
+          <div>
+            <div class="sign-line"></div>
+            <div class="sign-label">Fitbloc Gym Daraga Management</div>
+            <div class="sign-sub">Authorized Representative · Printed Name, Title &amp; Date</div>
+          </div>
+          <div>
+            <div class="sign-line"></div>
+            <div class="sign-label">Sean Jerve Rebancos</div>
+            <div class="sign-sub">Full-Stack Systems Architect · Saentax · seanjerverebancos@gmail.com</div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,126 @@
+/* Hallmark · v5.2.0 · theme: custom · idea: "Pure obsidian editorial flagship for Fitbloc Gym Daraga with GSAP ScrollTrigger + Lenis smooth scroll, Apple HIG 44px ergonomics, Material 3 tonal surfaces, Emil Kowalski spring physics, and monochrome grayscale map" · vibe: "editorial dark obsidian, pure photography, whisper-quiet monochrome craft" · axes: dark/grotesk-minimal/pure-monochrome */
+@import "tailwindcss";
+@import "lenis/dist/lenis.css";
+
+@theme inline {
+  --font-display: "Archivo", "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-obsidian: #050507;
+  --color-obsidian-elevated: #0B0C10;
+  --color-obsidian-surface: #0F1117;
+  --color-obsidian-card: #14161D;
+  --color-chalk: #F7F7F8;
+  --color-chalk-hover: #E9E9EC;
+  --color-ink-light: #F4F4F5;
+  --color-print-paper: #FAFAFB;
+  --color-print-ink: #0A0A0B;
+}
+
+:root {
+  --surface-obsidian: #050507;
+  --surface-elevated: #0B0C10;
+  --surface-chalk: #F7F7F8;
+  --carbon-sheen: rgba(255, 255, 255, 0.13);
+  --carbon-top: #16181D;
+  --carbon-mid: #0A0B0E;
+  --carbon-end: #121419;
+  --focus-ring: #F7F7F8;
+  --ease-apple: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html {
+  color-scheme: dark;
+  overflow-x: clip;
+  scroll-padding-top: 96px;
+  scroll-padding-bottom: 96px;
+  scrollbar-gutter: stable;
+  background-color: var(--surface-obsidian);
+  color: var(--color-ink-light);
+  font-family: var(--font-sans);
+  font-synthesis: none;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+@media (pointer: fine) {
+  html {
+    overscroll-behavior: none;
+  }
+}
+
+body {
+  overflow-x: clip;
+  min-height: 100vh;
+  background-color: var(--surface-obsidian);
+}
+
+h1, h2, h3 {
+  text-wrap: balance;
+  overflow-wrap: break-word;
+  min-width: 0;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+button, a, [role="button"] {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 3px;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.perspective-1400 {
+  perspective: 1400px;
+}
+
+.card-brushed-carbon {
+  background-image:
+    radial-gradient(ellipse 80% 60% at 15% 0%, var(--carbon-sheen), transparent 55%),
+    linear-gradient(135deg, var(--carbon-top) 0%, var(--carbon-mid) 55%, var(--carbon-end) 100%);
+}
+
+/* Dark Monochrome Grayscale Google Maps Filter */
+.map-monochrome {
+  filter: grayscale(100%) invert(92%) contrast(1.08) brightness(0.9);
+  transition: filter 400ms var(--ease-apple);
+}
+
+.map-monochrome:hover {
+  filter: grayscale(100%) invert(90%) contrast(1.12) brightness(0.98);
+}
+
+/* iOS Safari 16px Font Protection */
+@media screen and (max-width: 768px) {
+  input, select, textarea {
+    font-size: 16px !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media print {
+  body {
+    background-color: var(--color-print-paper) !important;
+    color: var(--color-print-ink) !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+}
