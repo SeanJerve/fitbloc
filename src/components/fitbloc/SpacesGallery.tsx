@@ -1,5 +1,6 @@
 import * as React from 'react';
 import { useGSAP } from '@gsap/react';
+import { AnimatePresence, motion } from 'framer-motion';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
@@ -270,14 +271,21 @@ export function SpacesGallery() {
               <DialogDescription className="sr-only">Fitbloc Gym Daraga floor photograph</DialogDescription>
 
               <div className="mt-10 sm:mt-8 flex h-[48vh] sm:h-[62vh] w-full items-center justify-center overflow-hidden rounded-[14px] border border-white/10 bg-obsidian/70">
-                <img
-                  src={activePhoto.src}
-                  alt={activePhoto.alt}
-                  width={1080}
-                  height={1920}
-                  loading="eager"
-                  className="h-full w-full object-contain"
-                />
+                <AnimatePresence mode="wait">
+                  <motion.img
+                    key={activePhoto.src}
+                    src={activePhoto.src}
+                    alt={activePhoto.alt}
+                    width={1080}
+                    height={1920}
+                    loading="eager"
+                    initial={{ opacity: 0, scale: 0.985 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    exit={{ opacity: 0, scale: 0.985 }}
+                    transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+                    className="h-full w-full object-contain"
+                  />
+                </AnimatePresence>
               </div>
 
               <div className="mt-4 flex items-center justify-between gap-4 px-1">

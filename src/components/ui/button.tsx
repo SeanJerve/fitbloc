@@ -4,7 +4,7 @@ import { cva, type VariantProps } from 'class-variance-authority';
 import { cn } from '@/lib/utils';
 
 const buttonVariants = cva(
-  'group relative inline-flex items-center justify-center gap-2 overflow-hidden whitespace-nowrap rounded-full text-sm font-semibold min-h-[44px] min-w-[44px] cursor-pointer select-none will-change-transform transition-[transform,background-color,border-color,color,box-shadow] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] active:scale-[0.97] disabled:pointer-events-none disabled:opacity-45 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-chalk',
+  'group relative inline-flex items-center justify-center gap-2 overflow-hidden whitespace-nowrap rounded-full text-sm font-semibold min-h-[44px] min-w-[44px] cursor-pointer select-none will-change-transform transition-[transform,background-color,border-color,color,box-shadow] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] active:scale-[0.975] disabled:pointer-events-none disabled:opacity-45 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-chalk',
   {
     variants: {
       variant: {
@@ -59,8 +59,8 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
       const rect = e.currentTarget.getBoundingClientRect();
       const px = (e.clientX - rect.left) / Math.max(1, rect.width);
       const py = (e.clientY - rect.top) / Math.max(1, rect.height);
-      const ry = ((px - 0.5) * 10).toFixed(2);
-      const rx = ((0.5 - py) * 10).toFixed(2);
+      const ry = ((px - 0.5) * 5).toFixed(2);
+      const rx = ((0.5 - py) * 5).toFixed(2);
       setTiltStyle({
         transform: `perspective(700px) rotateX(${rx}deg) rotateY(${ry}deg) translateZ(0)`,
         gx: Math.round(px * 100),

@@ -92,7 +92,7 @@ export function ProposalView({ onSwitchView }: ProposalViewProps) {
           </h1>
 
           <p className="mt-5 max-w-[62ch] text-base sm:text-lg text-zinc-600 leading-relaxed">
-            Fitbloc Gym operates a fully air-conditioned commercial training floor with Face ID entry, twelve included amenities, and a 5.0-star rating across 33 verified Google Maps reviews at 2/F Doña Maria Building. This proposal outlines a straightforward, fixed-fee path to launch Fitbloc’s official showcase website—with the interactive preview hosted at ₱0 at the moment and 3 months of post-launch technical support included.
+            This live site is an interactive example built using publicly available Fitbloc Gym details so management can preview what their future website can look like. Every photo, video, section, and line of wording can be customized or replaced with Fitbloc’s official assets at zero extra charge—backed by 3 months of complimentary post-launch technical support.
           </p>
 
           <div className="mt-8 flex flex-wrap items-center gap-3">
@@ -481,7 +481,7 @@ export function ProposalView({ onSwitchView }: ProposalViewProps) {
               <strong className="text-[#0A0A0B]">Payment &amp; Ownership:</strong> 50% down payment upon approval; 50% upon verified live launch. Upon final settlement, Fitbloc Gym retains 100% ownership of the source code, repository, and client-purchased custom domain.
             </p>
             <p>
-              <strong className="text-[#0A0A0B]">Warranty &amp; Privacy (RA 10173):</strong> Includes 2 pre-launch revision rounds and 3 months (90 days) post-launch technical support and bug-fix warranty. Static showcase architecture stores zero member or payment databases.
+              <strong className="text-[#0A0A0B]">Warranty, Free Customization &amp; Privacy (RA 10173):</strong> All pre-launch copy, layout, photo, and video swaps using Fitbloc’s own assets are included at zero extra charge, followed by 3 months (90 days) post-launch technical support and bug-fix warranty. Static showcase architecture stores zero member or payment databases.
             </p>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 pt-6 border-t border-zinc-200">
               <div>

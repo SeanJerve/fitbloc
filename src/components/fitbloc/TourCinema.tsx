@@ -35,7 +35,7 @@ interface GoogleTestimony {
 const OUTER_RING_TESTIMONIES: GoogleTestimony[] = [
   {
     author: 'Blue',
-    quote: '“Cold ACs, free lockers, free water, free wifi, no hidden charges. One of the best gyms in Albay.”',
+    quote: '“Cold ACs, free lockers, free water, and free Wi-Fi included with membership.”',
     angleDeg: 0,
   },
   {
@@ -45,7 +45,7 @@ const OUTER_RING_TESTIMONIES: GoogleTestimony[] = [
   },
   {
     author: 'Jazareno Karl Emerson',
-    quote: '“More than a place to work out, it is a safe space where everyone feels welcome from day one.”',
+    quote: '“A welcoming space where everyone feels comfortable working out from day one.”',
     angleDeg: 72,
   },
   {
@@ -55,17 +55,17 @@ const OUTER_RING_TESTIMONIES: GoogleTestimony[] = [
   },
   {
     author: 'Roy Manabat',
-    quote: '“Clean, well lit and ventilated. Lots of beginner-friendly equipment with Face ID security.”',
+    quote: '“Clean, well lit and ventilated. Lots of beginner-friendly equipment with Face ID entry.”',
     angleDeg: 144,
   },
   {
     author: 'Blue',
-    quote: '“Monthly subscription covers everything, zero additional fees. Perfect for Bicol summer heat.”',
+    quote: '“Monthly subscription covers floor access, lockers, water, and Wi-Fi cleanly.”',
     angleDeg: 180,
   },
   {
     author: 'Jobert Hernandez',
-    quote: '“Equipment looks brand new. Free locker use and drinking water included every visit.”',
+    quote: '“Well-kept machines, free locker use, and drinking water included every visit.”',
     angleDeg: 216,
   },
   {
@@ -75,12 +75,12 @@ const OUTER_RING_TESTIMONIES: GoogleTestimony[] = [
   },
   {
     author: 'Sarah May Guiriba',
-    quote: '“Clean, organized, comfortable atmosphere with very approachable front desk staff.”',
+    quote: '“Clean, organized, comfortable atmosphere with approachable front desk staff.”',
     angleDeg: 288,
   },
   {
     author: 'Roy Manabat',
-    quote: '“Plus point that they use facial recognition for members as added security.”',
+    quote: '“Facial recognition entry for members adds everyday convenience and security.”',
     angleDeg: 324,
   },
 ];
@@ -358,7 +358,7 @@ export function TourCinema() {
                     initial={{ opacity: 0, y: 10 }}
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, y: -10 }}
-                    transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
+                    transition={{ duration: 0.34, ease: [0.22, 1, 0.36, 1] }}
                     className="flex flex-col items-center"
                   >
                     <span className="font-mono text-[11px] tabular-nums text-zinc-500">
@@ -388,7 +388,7 @@ export function TourCinema() {
                   initial={{ opacity: 0, y: 8 }}
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: -8 }}
-                  transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+                  transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
                   className="text-center text-[13px] sm:text-sm text-zinc-300 leading-relaxed max-w-[38ch]"
                 >
                   {activeChapter.detail}
@@ -426,14 +426,14 @@ export function TourCinema() {
                   onClick={() => seekToChapter(chapter, idx)}
                   onMouseEnter={() => seekToChapter(chapter, idx)}
                   className={cn(
-                    'tour-callout group z-20 absolute max-w-[230px] cursor-pointer min-h-[44px] py-2 px-2 transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-chalk rounded-xl will-change-transform',
+                    'tour-callout group z-20 absolute max-w-[230px] cursor-pointer min-h-[44px] py-2 px-2 transition-[color,opacity,transform] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] focus-visible:outline-2 focus-visible:outline-chalk rounded-xl will-change-transform',
                     pos.desktopPos,
                     pos.align === 'right' ? 'text-right' : pos.align === 'center' ? 'text-center' : 'text-left'
                   )}
                 >
                   <span
                     className={cn(
-                      'block font-display text-base sm:text-lg font-medium tracking-tight transition-colors duration-200 drop-shadow-[0_2px_12px_rgba(5,5,7,0.95)]',
+                      'block font-display text-base sm:text-lg font-medium tracking-tight transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] drop-shadow-[0_2px_12px_rgba(5,5,7,0.95)]',
                       isActive ? 'text-chalk' : 'text-zinc-400 group-hover:text-chalk'
                     )}
                   >
@@ -441,7 +441,7 @@ export function TourCinema() {
                   </span>
                   <p
                     className={cn(
-                      'mt-1 text-xs leading-relaxed transition-opacity duration-200 drop-shadow-[0_2px_10px_rgba(5,5,7,0.95)]',
+                      'mt-1 text-xs leading-relaxed transition-[color,opacity] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] drop-shadow-[0_2px_10px_rgba(5,5,7,0.95)]',
                       isActive ? 'text-zinc-200 opacity-100' : 'text-zinc-500 opacity-80 group-hover:opacity-100'
                     )}
                   >

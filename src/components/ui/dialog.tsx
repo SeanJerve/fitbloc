@@ -15,7 +15,7 @@ export const DialogOverlay = React.forwardRef<
   <DialogPrimitive.Overlay
     ref={ref}
     className={cn(
-      'fixed inset-0 z-50 bg-obsidian/70 backdrop-blur-xl transition-opacity duration-200',
+      'fixed inset-0 z-50 bg-obsidian/70 backdrop-blur-xl data-[state=open]:animate-[dialog-overlay-in_260ms_cubic-bezier(0.22,1,0.36,1)] data-[state=closed]:animate-[dialog-overlay-out_200ms_cubic-bezier(0.22,1,0.36,1)]',
       className
     )}
     {...props}
@@ -32,7 +32,7 @@ export const DialogContent = React.forwardRef<
     <DialogPrimitive.Content
       ref={ref}
       className={cn(
-        'fixed left-1/2 top-1/2 z-50 w-[min(94vw,860px)] max-h-[90dvh] overflow-y-auto overscroll-contain -translate-x-1/2 -translate-y-1/2 rounded-[24px] border border-white/[0.15] bg-obsidian-elevated/82 p-4 sm:p-5 text-zinc-100 backdrop-blur-2xl shadow-[inset_0_1px_0_rgba(255,255,255,0.12),0_28px_80px_rgba(0,0,0,0.72)] focus-visible:outline-none',
+        'fixed left-1/2 top-1/2 z-50 w-[min(94vw,860px)] max-h-[90dvh] overflow-y-auto overscroll-contain -translate-x-1/2 -translate-y-1/2 rounded-[24px] border border-white/[0.15] bg-obsidian-elevated/82 p-4 sm:p-5 text-zinc-100 backdrop-blur-2xl shadow-[inset_0_1px_0_rgba(255,255,255,0.12),0_28px_80px_rgba(0,0,0,0.72)] focus-visible:outline-none data-[state=open]:animate-[dialog-content-in_300ms_cubic-bezier(0.22,1,0.36,1)] data-[state=closed]:animate-[dialog-content-out_200ms_cubic-bezier(0.22,1,0.36,1)]',
         className
       )}
       {...props}
@@ -40,7 +40,7 @@ export const DialogContent = React.forwardRef<
       {children}
       <DialogPrimitive.Close
         aria-label="Close dialog"
-        className="absolute right-4 top-4 z-10 inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full border border-white/20 bg-obsidian/70 text-chalk backdrop-blur-md hover:bg-chalk hover:text-obsidian active:scale-95 focus-visible:outline-2 focus-visible:outline-chalk cursor-pointer transition-[background-color,color,transform] duration-150"
+        className="absolute right-4 top-4 z-10 inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full border border-white/20 bg-obsidian/70 text-chalk backdrop-blur-md hover:bg-chalk hover:text-obsidian active:scale-95 focus-visible:outline-2 focus-visible:outline-chalk cursor-pointer transition-[background-color,color,transform] duration-250 ease-[cubic-bezier(0.22,1,0.36,1)]"
       >
         <X className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
       </DialogPrimitive.Close>

@@ -151,17 +151,40 @@ export function FlagshipView({ onSwitchView, onScrollTop }: FlagshipViewProps) {
             </span>
           </h1>
 
-          <p className="hero-sub mt-5 sm:mt-6 max-w-[34ch] sm:max-w-[48ch] text-[15px] sm:text-[17px] text-zinc-300 leading-relaxed">
-            Air-conditioned commercial training in Daraga with Face ID entry, heavy racks, and twelve included amenities.
+          <p className="hero-sub mt-5 sm:mt-6 max-w-[34ch] sm:max-w-[46ch] text-[15px] sm:text-[17px] text-zinc-300 leading-relaxed">
+            Built for focused training in Daraga—a clean, well-kept space to show up and do the work.
           </p>
 
-          <div className="hero-ctas mt-8 sm:mt-9 flex flex-col sm:flex-row items-center justify-center gap-3 w-full max-w-[320px] sm:max-w-none sm:w-auto">
-            <Button asChild variant="white" size="lg" className="w-full sm:w-auto">
-              <a href={messengerHref} target="_blank" rel="noopener noreferrer">
-                Book Free Assessment
-                <ArrowUpRight className="h-4 w-4" strokeWidth={2} aria-hidden="true" />
-              </a>
-            </Button>
+          <div className="hero-ctas mt-8 sm:mt-10 flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-3.5 w-full max-w-[340px] sm:max-w-none sm:w-auto">
+            <div className="flex w-full sm:w-auto items-center justify-center gap-2 sm:gap-2.5">
+              <div className="hero-socials flex items-center gap-1 shrink-0">
+                <a
+                  href={FITBLOC_CONTACT.instagram}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Fitbloc Gym Instagram"
+                  className="inline-flex h-11 w-11 items-center justify-center text-zinc-300 hover:text-chalk hover:scale-105 active:scale-95 transition-[color,transform] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]"
+                >
+                  <InstagramIcon className="h-[22px] w-[22px] sm:h-6 sm:w-6" />
+                </a>
+                <a
+                  href={FITBLOC_CONTACT.facebook}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Fitbloc Gym Facebook"
+                  className="inline-flex h-11 w-11 items-center justify-center text-zinc-300 hover:text-chalk hover:scale-105 active:scale-95 transition-[color,transform] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]"
+                >
+                  <FacebookIcon className="h-[22px] w-[22px] sm:h-6 sm:w-6" />
+                </a>
+              </div>
+
+              <Button asChild variant="white" size="lg" className="flex-1 sm:flex-initial">
+                <a href={messengerHref} target="_blank" rel="noopener noreferrer">
+                  Book Free Assessment
+                  <ArrowUpRight className="h-4 w-4" strokeWidth={2} aria-hidden="true" />
+                </a>
+              </Button>
+            </div>
 
             <Button
               variant="glass"
@@ -171,27 +194,6 @@ export function FlagshipView({ onSwitchView, onScrollTop }: FlagshipViewProps) {
             >
               Explore Floor
             </Button>
-          </div>
-
-          <div className="hero-socials mt-7 flex items-center justify-center gap-3">
-            <a
-              href={FITBLOC_CONTACT.instagram}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Fitbloc Gym Instagram"
-              className="inline-flex h-12 w-12 items-center justify-center text-zinc-300 hover:text-chalk hover:scale-110 active:scale-95 transition-[color,transform] duration-150"
-            >
-              <InstagramIcon className="h-6 w-6 sm:h-7 sm:w-7" />
-            </a>
-            <a
-              href={FITBLOC_CONTACT.facebook}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Fitbloc Gym Facebook"
-              className="inline-flex h-12 w-12 items-center justify-center text-zinc-300 hover:text-chalk hover:scale-110 active:scale-95 transition-[color,transform] duration-150"
-            >
-              <FacebookIcon className="h-6 w-6 sm:h-7 sm:w-7" />
-            </a>
           </div>
         </div>
       </section>
@@ -217,7 +219,7 @@ export function FlagshipView({ onSwitchView, onScrollTop }: FlagshipViewProps) {
                     onFocus={() => setActivePerkIdx(idx)}
                     onClick={() => setActivePerkIdx(idx)}
                     className={cn(
-                      'perk-word font-display text-[20px] sm:text-3xl lg:text-[40px] font-medium tracking-[-0.03em] leading-[1.2] cursor-pointer transition-colors duration-200 min-h-[44px] focus-visible:outline-2 focus-visible:outline-chalk rounded-lg px-1',
+                      'perk-word font-display text-[20px] sm:text-3xl lg:text-[40px] font-medium tracking-[-0.03em] leading-[1.2] cursor-pointer transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] min-h-[44px] focus-visible:outline-2 focus-visible:outline-chalk rounded-lg px-1',
                       isActive ? 'text-chalk' : 'text-zinc-500 hover:text-zinc-200'
                     )}
                   >
@@ -237,10 +239,10 @@ export function FlagshipView({ onSwitchView, onScrollTop }: FlagshipViewProps) {
             <AnimatePresence mode="wait">
               <motion.p
                 key={activePerk.title}
-                initial={{ opacity: 0, y: 6 }}
+                initial={{ opacity: 0, y: 8 }}
                 animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -6 }}
-                transition={{ duration: 0.16 }}
+                exit={{ opacity: 0, y: -8 }}
+                transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
                 className="max-w-lg text-sm sm:text-base text-zinc-200 leading-relaxed"
               >
                 {activePerk.desc}
@@ -281,8 +283,8 @@ export function FlagshipView({ onSwitchView, onScrollTop }: FlagshipViewProps) {
       >
         <div className="w-full px-5 sm:px-8 lg:px-14">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-            {/* Left: Giant Standalone Fitbloc Mark Owning the Whole Left Column */}
-            <div className="footer-reveal lg:col-span-3 flex items-center justify-start lg:justify-center">
+            {/* Left: Giant Standalone Fitbloc Mark Aligned Left */}
+            <div className="footer-reveal lg:col-span-3 flex items-center justify-start">
               <FitblocMark className="h-24 sm:h-32 lg:h-44 xl:h-48 w-auto text-chalk" />
             </div>
 

@@ -76,13 +76,13 @@ export const MARQUEE_ITEMS = [
 ];
 
 export const TOUR_CHAPTERS: TourChapter[] = [
-  { index: '01', time: 0, timestamp: '00:00', label: 'Entrance & Face ID', detail: 'Biometric entry gate — zero membership cards, zero front-desk bottleneck.' },
-  { index: '02', time: 1.4, timestamp: '00:01', label: 'Member lockers', detail: 'Complimentary numbered lockers positioned cleanly by the entry zone.' },
-  { index: '03', time: 2.4, timestamp: '00:02', label: 'Cardio deck', detail: 'Commercial treadmills lined along the windows overlooking Brgy. Tagas.' },
+  { index: '01', time: 0, timestamp: '00:00', label: 'Entrance & Face ID', detail: 'Facial recognition entry for active members—no plastic cards needed.' },
+  { index: '02', time: 1.4, timestamp: '00:01', label: 'Member lockers', detail: 'Complimentary numbered lockers positioned near the entrance.' },
+  { index: '03', time: 2.4, timestamp: '00:02', label: 'Cardio deck', detail: 'Cardio treadmills lined along the windows with natural light.' },
   { index: '04', time: 4, timestamp: '00:04', label: 'Strength machines', detail: 'Plate-loaded and selectorized commercial resistance stations.' },
-  { index: '05', time: 8.4, timestamp: '00:08', label: 'Free weights & racks', detail: 'Heavy-duty power racks, Olympic barbells, benches, and full dumbbell run.' },
-  { index: '06', time: 19, timestamp: '00:19', label: 'Functional zone', detail: 'Plyometric boxes, kettlebell racks, and open athletic conditioning space.' },
-  { index: '07', time: 21, timestamp: '00:21', label: 'Main floor overview', detail: 'Spacious, fully air-conditioned training lanes built for peak hours.' },
+  { index: '05', time: 8.4, timestamp: '00:08', label: 'Free weights & racks', detail: 'Power racks, Olympic barbells, benches, and dumbbell racks.' },
+  { index: '06', time: 19, timestamp: '00:19', label: 'Functional zone', detail: 'Plyometric boxes, kettlebells, and open conditioning floor space.' },
+  { index: '07', time: 21, timestamp: '00:21', label: 'Main floor overview', detail: 'Air-conditioned main floor with open space between stations.' },
 ];
 
 export const FLOOR_DECK_ZONES: FloorDeckZone[] = [
@@ -141,18 +141,18 @@ export const EQUIPMENT_SPACES: EquipmentSpace[] = [
 ];
 
 export const AMENITIES: AmenityItem[] = [
-  { num: '01', title: 'Fully air-conditioned', desc: 'Consistent, cool floor temperature from 5 AM to 10 PM.' },
-  { num: '02', title: 'Strength, cardio & functional zones', desc: 'Dedicated zones for lifting, conditioning, and mobility.' },
-  { num: '03', title: 'Certified, professional coaches', desc: 'Floor guidance when you need technique checks or programming.' },
-  { num: '04', title: 'Free fitness assessment', desc: 'Start with a real coach baseline on your very first visit.' },
-  { num: '05', title: 'Premium commercial equipment', desc: 'Gym-grade machines, racks, cable stations, and free weights.' },
-  { num: '06', title: 'Group classes*', desc: 'Train alongside Daraga’s community and stay consistent.' },
-  { num: '07', title: 'Free locker access', desc: 'Keep your bag and essentials secure while you train.' },
-  { num: '08', title: 'Facial recognition entry', desc: 'Walk straight onto the floor with zero plastic cards.' },
-  { num: '09', title: 'Free, spacious parking', desc: 'Convenient on-site parking right at Doña Maria Building.' },
-  { num: '10', title: 'Free drinking water', desc: 'Refill your bottle between sets at zero extra cost.' },
-  { num: '11', title: 'Free Wi-Fi', desc: 'Log workouts, stream playlists, and track progression.' },
-  { num: '12', title: 'Unlimited equipment access', desc: 'Full floor access across every station on every visit.' },
+  { num: '01', title: 'Fully air-conditioned', desc: 'Air-conditioned training floor with ceiling fans throughout operating hours.' },
+  { num: '02', title: 'Strength, cardio & functional zones', desc: 'Dedicated areas for lifting, cardio, and functional conditioning.' },
+  { num: '03', title: 'Certified, professional coaches', desc: 'On-floor coaching support for form guidance and training questions.' },
+  { num: '04', title: 'Free fitness assessment', desc: 'Complimentary initial fitness assessment to help you get started.' },
+  { num: '05', title: 'Commercial equipment', desc: 'Well-maintained machines, racks, cable stations, and free weights.' },
+  { num: '06', title: 'Group classes*', desc: 'Scheduled group sessions open to Fitbloc members.' },
+  { num: '07', title: 'Free locker access', desc: 'Numbered lockers included so you can keep your bag secure while training.' },
+  { num: '08', title: 'Facial recognition entry', desc: 'Cardless entry for active members at the main entrance.' },
+  { num: '09', title: 'Free, spacious parking', desc: 'On-site building parking right at Doña Maria Building.' },
+  { num: '10', title: 'Free drinking water', desc: 'Complimentary drinking water refills available on the floor.' },
+  { num: '11', title: 'Free Wi-Fi', desc: 'Floor Wi-Fi access while you log workouts or listen to music.' },
+  { num: '12', title: 'Unlimited equipment access', desc: 'Open access across all strength, cardio, and functional stations.' },
 ];
 
 export const FITBLOC_FAQS: FaqItem[] = [
@@ -189,9 +189,10 @@ export const PROPOSAL_TIERS: ProposalTier[] = [
     name: 'Flagship Showcase Website',
     pricePhp: 8500,
     timeline: '3–5 Days',
-    subtitle: 'One-time fee · 3-month technical support & warranty',
+    subtitle: 'One-time fee · Free pre-launch customization · 3-mo support',
     deliverables: [
       'Custom React + TypeScript + GSAP/Lenis obsidian showcase website (live preview ready)',
+      'Full freedom to revise wording, layout, photos, or videos with your own official assets at zero extra charge',
       'Autoplaying 28-second chaptered floor walkthrough with verified 5.0★ Google Maps reviews',
       'Full-width pointer-reactive facility gallery with frosted lightbox viewer',
       'Live 12-hour Asia/Manila open status, embedded Google Map, FAQ & 1-tap Messenger link',
@@ -205,10 +206,10 @@ export const PROPOSAL_TIERS: ProposalTier[] = [
     name: 'Complete Showcase Website',
     pricePhp: 15300,
     timeline: '5–7 Days',
-    subtitle: 'One-time fee · 3-month support + scheduled content updates',
+    subtitle: 'One-time fee · Free customization + scheduled content updates',
     recommended: true,
     deliverables: [
-      'Everything in Tier 1 Flagship Showcase Website',
+      'Everything in Tier 1 Flagship Showcase Website (including free pre-launch customization & asset swaps)',
       'Expanded showcase sections: informational membership/walk-in rates, coaches & group class schedule',
       'Google Search Console verification, Google Business Profile link alignment & social preview cards',
       'Privacy-friendly visit and click analytics (Google Maps directions & Messenger tap tracking)',

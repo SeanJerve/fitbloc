@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
@@ -33,8 +33,8 @@
         background: #e9e9e5;
         color: var(--ink);
         font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
-        font-size: 14px;
-        line-height: 1.6;
+        font-size: 13.5px;
+        line-height: 1.58;
         -webkit-font-smoothing: antialiased;
       }
 
@@ -105,7 +105,7 @@
         margin: 32px auto;
         background: var(--paper);
         border: 1px solid var(--border);
-        padding: 56px 64px;
+        padding: 52px 60px;
       }
 
       .doc-header {
@@ -113,7 +113,7 @@
         align-items: flex-start;
         justify-content: space-between;
         gap: 24px;
-        padding-bottom: 28px;
+        padding-bottom: 24px;
         border-bottom: 2px solid var(--ink);
       }
 
@@ -133,7 +133,7 @@
       .doc-title {
         margin: 0;
         font-family: "Archivo", sans-serif;
-        font-size: 28px;
+        font-size: 27px;
         font-weight: 700;
         letter-spacing: -0.03em;
         line-height: 1.1;
@@ -162,13 +162,13 @@
         display: grid;
         grid-template-columns: repeat(4, minmax(0, 1fr));
         gap: 0;
-        margin-top: 24px;
+        margin-top: 20px;
         border: 1px solid var(--border);
         background: #ffffff;
       }
 
       .meta-cell {
-        padding: 14px 16px;
+        padding: 13px 15px;
         border-right: 1px solid var(--border);
       }
 
@@ -187,41 +187,116 @@
       .meta-value {
         margin-top: 4px;
         font-family: "Archivo", sans-serif;
-        font-size: 14px;
+        font-size: 13.5px;
         font-weight: 700;
         color: var(--ink);
       }
 
       .meta-sub {
         margin-top: 2px;
-        font-size: 11.5px;
+        font-size: 11px;
         color: var(--ink-muted);
         line-height: 1.4;
       }
 
+      .preview-card {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 22px;
+        margin-top: 18px;
+        padding: 16px 20px;
+        border: 1px solid var(--ink);
+        background: #ffffff;
+      }
+
+      .preview-copy {
+        flex: 1;
+        min-width: 0;
+      }
+
+      .preview-kicker {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 10px;
+        text-transform: uppercase;
+        letter-spacing: 0.12em;
+        color: var(--ink-subtle);
+      }
+
+      .preview-title {
+        margin: 4px 0 6px;
+        font-family: "Archivo", sans-serif;
+        font-size: 16px;
+        font-weight: 700;
+        color: var(--ink);
+        letter-spacing: -0.02em;
+      }
+
+      .preview-desc {
+        margin: 0 0 8px;
+        font-size: 12.5px;
+        color: var(--ink-muted);
+        line-height: 1.5;
+      }
+
+      .preview-url {
+        display: inline-block;
+        font-family: "JetBrains Mono", monospace;
+        font-size: 12px;
+        font-weight: 500;
+        color: var(--ink);
+        text-decoration: underline;
+        text-underline-offset: 3px;
+      }
+
+      .qr-frame {
+        flex-shrink: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 5px;
+        padding: 8px;
+        border: 1px solid var(--border);
+        background: #ffffff;
+      }
+
+      .qr-svg {
+        display: block;
+        width: 104px;
+        height: 104px;
+      }
+
+      .qr-caption {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 9.5px;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: var(--ink-muted);
+      }
+
       section {
-        margin-top: 34px;
+        margin-top: 28px;
       }
 
       .section-num {
         font-family: "JetBrains Mono", monospace;
-        font-size: 11px;
+        font-size: 10.5px;
         color: var(--ink-subtle);
-        margin-bottom: 4px;
+        margin-bottom: 3px;
       }
 
       h2 {
-        margin: 0 0 12px;
+        margin: 0 0 10px;
         font-family: "Archivo", sans-serif;
-        font-size: 20px;
+        font-size: 19px;
         font-weight: 700;
         letter-spacing: -0.025em;
-        padding-bottom: 8px;
+        padding-bottom: 7px;
         border-bottom: 1px solid var(--border);
       }
 
       p {
-        margin: 0 0 12px;
+        margin: 0 0 10px;
         color: var(--ink-muted);
       }
 
@@ -232,13 +307,13 @@
       table {
         width: 100%;
         border-collapse: collapse;
-        margin-top: 12px;
-        font-size: 13px;
+        margin-top: 10px;
+        font-size: 12.5px;
       }
 
       th,
       td {
-        padding: 10px 12px;
+        padding: 9px 11px;
         text-align: left;
         vertical-align: top;
         border: 1px solid var(--border);
@@ -264,7 +339,7 @@
 
       .price-row td {
         font-family: "Archivo", sans-serif;
-        font-size: 16px;
+        font-size: 15.5px;
         font-weight: 700;
         color: var(--ink);
         background: #ffffff;
@@ -273,26 +348,26 @@
       .sprint-grid {
         display: grid;
         grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 14px;
-        margin-top: 12px;
+        gap: 12px;
+        margin-top: 10px;
       }
 
       .sprint-card {
         border: 1px solid var(--border);
         background: #ffffff;
-        padding: 16px;
+        padding: 14px;
       }
 
       .sprint-phase {
         font-family: "JetBrains Mono", monospace;
-        font-size: 11px;
+        font-size: 10.5px;
         color: var(--ink-subtle);
       }
 
       .sprint-card h3 {
-        margin: 6px 0 10px;
+        margin: 5px 0 8px;
         font-family: "Archivo", sans-serif;
-        font-size: 15px;
+        font-size: 14.5px;
         font-weight: 700;
         color: var(--ink);
       }
@@ -301,27 +376,28 @@
         margin: 0;
         padding-left: 16px;
         color: var(--ink-muted);
-        font-size: 12.5px;
+        font-size: 12px;
       }
 
       .sprint-card li {
-        margin-bottom: 6px;
+        margin-bottom: 5px;
       }
 
       .terms-box {
         border: 1px solid var(--border);
         background: var(--surface);
-        padding: 18px 20px;
+        padding: 16px 18px;
       }
 
       .terms-box ul {
         margin: 0;
         padding-left: 18px;
         color: var(--ink-muted);
+        font-size: 12.5px;
       }
 
       .terms-box li {
-        margin-bottom: 9px;
+        margin-bottom: 8px;
       }
 
       .terms-box li:last-child {
@@ -332,7 +408,7 @@
         display: grid;
         grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 12px;
-        margin: 14px 0 24px;
+        margin: 12px 0 22px;
       }
 
       .tier-check {
@@ -341,7 +417,7 @@
         gap: 10px;
         border: 1px solid var(--border);
         background: #ffffff;
-        padding: 14px;
+        padding: 13px;
         font-size: 12.5px;
       }
 
@@ -357,11 +433,11 @@
         display: grid;
         grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 36px;
-        margin-top: 24px;
+        margin-top: 20px;
       }
 
       .sign-line {
-        height: 44px;
+        height: 42px;
         border-bottom: 1.5px solid var(--ink);
         margin-bottom: 8px;
       }
@@ -378,8 +454,8 @@
       }
 
       .footnote {
-        margin-top: 10px;
-        font-size: 11.5px;
+        margin-top: 9px;
+        font-size: 11px;
         color: var(--ink-subtle);
       }
 
@@ -398,8 +474,10 @@
           padding: 28px 20px;
           border: 0;
         }
-        .doc-header {
+        .doc-header,
+        .preview-card {
           flex-direction: column;
+          align-items: flex-start;
         }
         .ref-block {
           text-align: left;
@@ -422,12 +500,13 @@
       @media print {
         @page {
           size: A4;
-          margin: 14mm;
+          margin: 11mm 12mm;
         }
         html,
         body {
           background: #ffffff;
-          font-size: 11.5px;
+          font-size: 10.5px;
+          line-height: 1.48;
         }
         .toolbar {
           display: none !important;
@@ -439,8 +518,89 @@
           border: 0;
           background: #ffffff;
         }
-        section {
+        .doc-header {
+          padding-bottom: 14px;
+        }
+        .doc-title {
+          font-size: 22px;
+        }
+        .meta-grid {
+          margin-top: 12px;
+        }
+        .meta-cell {
+          padding: 9px 11px;
+        }
+        .preview-card {
+          margin-top: 12px;
+          padding: 12px 15px;
           break-inside: avoid;
+        }
+        .qr-svg {
+          width: 88px;
+          height: 88px;
+        }
+        section {
+          margin-top: 18px;
+          break-inside: avoid;
+        }
+        h2 {
+          font-size: 15.5px;
+          margin-bottom: 7px;
+          padding-bottom: 5px;
+        }
+        p {
+          margin-bottom: 7px;
+        }
+        table {
+          margin-top: 7px;
+          font-size: 10.25px;
+        }
+        th,
+        td {
+          padding: 6px 8px;
+        }
+        .price-row td {
+          font-size: 13px;
+        }
+        .sprint-grid {
+          gap: 9px;
+          margin-top: 8px;
+        }
+        .sprint-card {
+          padding: 10px 11px;
+        }
+        .sprint-card h3 {
+          font-size: 12.5px;
+          margin: 4px 0 6px;
+        }
+        .sprint-card ul {
+          font-size: 10px;
+        }
+        .sprint-card li {
+          margin-bottom: 3.5px;
+        }
+        .terms-box {
+          padding: 12px 14px;
+        }
+        .terms-box ul {
+          font-size: 10.25px;
+        }
+        .terms-box li {
+          margin-bottom: 5.5px;
+        }
+        .tier-check-row {
+          margin: 9px 0 14px;
+          gap: 10px;
+        }
+        .tier-check {
+          padding: 10px;
+          font-size: 10.5px;
+        }
+        .sign-grid {
+          margin-top: 12px;
+        }
+        .sign-line {
+          height: 32px;
         }
       }
     </style>
@@ -499,14 +659,36 @@
         </div>
       </div>
 
+      <div class="preview-card">
+        <div class="preview-copy">
+          <div class="preview-kicker">Interactive Live Preview · Scan or Open Link</div>
+          <div class="preview-title">Explore the Working Website Example Before Deciding</div>
+          <p class="preview-desc">
+            I built a live working example using publicly available Fitbloc Gym details so you can see how the site looks and feels on mobile and desktop. Every photo, video, section, color, and line of wording is completely flexible—management can revise or replace anything with Fitbloc’s official assets at <strong>zero extra charge</strong>.
+          </p>
+          <a href="https://fitbloc.vercel.app" target="_blank" rel="noopener noreferrer" class="preview-url">https://fitbloc.vercel.app</a>
+        </div>
+        <div class="qr-frame">
+          <svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="104" height="104" class="qr-svg" role="img" aria-label="QR code linking to https://fitbloc.vercel.app" viewBox="0 0 25 25">
+	<title>QR Code</title>
+	<desc>https://fitbloc.vercel.app</desc>
+	<rect style="fill:rgb(255, 255, 255);fill-opacity:1" x="0" y="0" width="25" height="25" />
+	<g id="elements">
+		<path style="fill:rgb(0, 0, 0)" d="M 0,0 l 1,0 0,1 -1,0 z M 1,0 l 1,0 0,1 -1,0 z M 2,0 l 1,0 0,1 -1,0 z M 3,0 l 1,0 0,1 -1,0 z M 4,0 l 1,0 0,1 -1,0 z M 5,0 l 1,0 0,1 -1,0 z M 6,0 l 1,0 0,1 -1,0 z M 11,0 l 1,0 0,1 -1,0 z M 12,0 l 1,0 0,1 -1,0 z M 16,0 l 1,0 0,1 -1,0 z M 18,0 l 1,0 0,1 -1,0 z M 19,0 l 1,0 0,1 -1,0 z M 20,0 l 1,0 0,1 -1,0 z M 21,0 l 1,0 0,1 -1,0 z M 22,0 l 1,0 0,1 -1,0 z M 23,0 l 1,0 0,1 -1,0 z M 24,0 l 1,0 0,1 -1,0 z M 0,1 l 1,0 0,1 -1,0 z M 6,1 l 1,0 0,1 -1,0 z M 9,1 l 1,0 0,1 -1,0 z M 10,1 l 1,0 0,1 -1,0 z M 12,1 l 1,0 0,1 -1,0 z M 14,1 l 1,0 0,1 -1,0 z M 15,1 l 1,0 0,1 -1,0 z M 18,1 l 1,0 0,1 -1,0 z M 24,1 l 1,0 0,1 -1,0 z M 0,2 l 1,0 0,1 -1,0 z M 2,2 l 1,0 0,1 -1,0 z M 3,2 l 1,0 0,1 -1,0 z M 4,2 l 1,0 0,1 -1,0 z M 6,2 l 1,0 0,1 -1,0 z M 8,2 l 1,0 0,1 -1,0 z M 11,2 l 1,0 0,1 -1,0 z M 14,2 l 1,0 0,1 -1,0 z M 16,2 l 1,0 0,1 -1,0 z M 18,2 l 1,0 0,1 -1,0 z M 20,2 l 1,0 0,1 -1,0 z M 21,2 l 1,0 0,1 -1,0 z M 22,2 l 1,0 0,1 -1,0 z M 24,2 l 1,0 0,1 -1,0 z M 0,3 l 1,0 0,1 -1,0 z M 2,3 l 1,0 0,1 -1,0 z M 3,3 l 1,0 0,1 -1,0 z M 4,3 l 1,0 0,1 -1,0 z M 6,3 l 1,0 0,1 -1,0 z M 8,3 l 1,0 0,1 -1,0 z M 11,3 l 1,0 0,1 -1,0 z M 12,3 l 1,0 0,1 -1,0 z M 13,3 l 1,0 0,1 -1,0 z M 14,3 l 1,0 0,1 -1,0 z M 15,3 l 1,0 0,1 -1,0 z M 16,3 l 1,0 0,1 -1,0 z M 18,3 l 1,0 0,1 -1,0 z M 20,3 l 1,0 0,1 -1,0 z M 21,3 l 1,0 0,1 -1,0 z M 22,3 l 1,0 0,1 -1,0 z M 24,3 l 1,0 0,1 -1,0 z M 0,4 l 1,0 0,1 -1,0 z M 2,4 l 1,0 0,1 -1,0 z M 3,4 l 1,0 0,1 -1,0 z M 4,4 l 1,0 0,1 -1,0 z M 6,4 l 1,0 0,1 -1,0 z M 8,4 l 1,0 0,1 -1,0 z M 10,4 l 1,0 0,1 -1,0 z M 14,4 l 1,0 0,1 -1,0 z M 16,4 l 1,0 0,1 -1,0 z M 18,4 l 1,0 0,1 -1,0 z M 20,4 l 1,0 0,1 -1,0 z M 21,4 l 1,0 0,1 -1,0 z M 22,4 l 1,0 0,1 -1,0 z M 24,4 l 1,0 0,1 -1,0 z M 0,5 l 1,0 0,1 -1,0 z M 6,5 l 1,0 0,1 -1,0 z M 8,5 l 1,0 0,1 -1,0 z M 9,5 l 1,0 0,1 -1,0 z M 10,5 l 1,0 0,1 -1,0 z M 13,5 l 1,0 0,1 -1,0 z M 15,5 l 1,0 0,1 -1,0 z M 18,5 l 1,0 0,1 -1,0 z M 24,5 l 1,0 0,1 -1,0 z M 0,6 l 1,0 0,1 -1,0 z M 1,6 l 1,0 0,1 -1,0 z M 2,6 l 1,0 0,1 -1,0 z M 3,6 l 1,0 0,1 -1,0 z M 4,6 l 1,0 0,1 -1,0 z M 5,6 l 1,0 0,1 -1,0 z M 6,6 l 1,0 0,1 -1,0 z M 8,6 l 1,0 0,1 -1,0 z M 10,6 l 1,0 0,1 -1,0 z M 12,6 l 1,0 0,1 -1,0 z M 14,6 l 1,0 0,1 -1,0 z M 16,6 l 1,0 0,1 -1,0 z M 18,6 l 1,0 0,1 -1,0 z M 19,6 l 1,0 0,1 -1,0 z M 20,6 l 1,0 0,1 -1,0 z M 21,6 l 1,0 0,1 -1,0 z M 22,6 l 1,0 0,1 -1,0 z M 23,6 l 1,0 0,1 -1,0 z M 24,6 l 1,0 0,1 -1,0 z M 8,7 l 1,0 0,1 -1,0 z M 10,7 l 1,0 0,1 -1,0 z M 12,7 l 1,0 0,1 -1,0 z M 16,7 l 1,0 0,1 -1,0 z M 0,8 l 1,0 0,1 -1,0 z M 2,8 l 1,0 0,1 -1,0 z M 3,8 l 1,0 0,1 -1,0 z M 4,8 l 1,0 0,1 -1,0 z M 5,8 l 1,0 0,1 -1,0 z M 6,8 l 1,0 0,1 -1,0 z M 11,8 l 1,0 0,1 -1,0 z M 12,8 l 1,0 0,1 -1,0 z M 13,8 l 1,0 0,1 -1,0 z M 14,8 l 1,0 0,1 -1,0 z M 18,8 l 1,0 0,1 -1,0 z M 19,8 l 1,0 0,1 -1,0 z M 20,8 l 1,0 0,1 -1,0 z M 21,8 l 1,0 0,1 -1,0 z M 22,8 l 1,0 0,1 -1,0 z M 2,9 l 1,0 0,1 -1,0 z M 3,9 l 1,0 0,1 -1,0 z M 4,9 l 1,0 0,1 -1,0 z M 7,9 l 1,0 0,1 -1,0 z M 8,9 l 1,0 0,1 -1,0 z M 11,9 l 1,0 0,1 -1,0 z M 19,9 l 1,0 0,1 -1,0 z M 23,9 l 1,0 0,1 -1,0 z M 0,10 l 1,0 0,1 -1,0 z M 1,10 l 1,0 0,1 -1,0 z M 2,10 l 1,0 0,1 -1,0 z M 3,10 l 1,0 0,1 -1,0 z M 6,10 l 1,0 0,1 -1,0 z M 8,10 l 1,0 0,1 -1,0 z M 10,10 l 1,0 0,1 -1,0 z M 11,10 l 1,0 0,1 -1,0 z M 13,10 l 1,0 0,1 -1,0 z M 15,10 l 1,0 0,1 -1,0 z M 16,10 l 1,0 0,1 -1,0 z M 20,10 l 1,0 0,1 -1,0 z M 21,10 l 1,0 0,1 -1,0 z M 23,10 l 1,0 0,1 -1,0 z M 24,10 l 1,0 0,1 -1,0 z M 8,11 l 1,0 0,1 -1,0 z M 9,11 l 1,0 0,1 -1,0 z M 14,11 l 1,0 0,1 -1,0 z M 17,11 l 1,0 0,1 -1,0 z M 18,11 l 1,0 0,1 -1,0 z M 19,11 l 1,0 0,1 -1,0 z M 24,11 l 1,0 0,1 -1,0 z M 1,12 l 1,0 0,1 -1,0 z M 3,12 l 1,0 0,1 -1,0 z M 6,12 l 1,0 0,1 -1,0 z M 7,12 l 1,0 0,1 -1,0 z M 10,12 l 1,0 0,1 -1,0 z M 11,12 l 1,0 0,1 -1,0 z M 12,12 l 1,0 0,1 -1,0 z M 13,12 l 1,0 0,1 -1,0 z M 14,12 l 1,0 0,1 -1,0 z M 15,12 l 1,0 0,1 -1,0 z M 17,12 l 1,0 0,1 -1,0 z M 18,12 l 1,0 0,1 -1,0 z M 20,12 l 1,0 0,1 -1,0 z M 22,12 l 1,0 0,1 -1,0 z M 23,12 l 1,0 0,1 -1,0 z M 24,12 l 1,0 0,1 -1,0 z M 0,13 l 1,0 0,1 -1,0 z M 3,13 l 1,0 0,1 -1,0 z M 7,13 l 1,0 0,1 -1,0 z M 8,13 l 1,0 0,1 -1,0 z M 12,13 l 1,0 0,1 -1,0 z M 16,13 l 1,0 0,1 -1,0 z M 17,13 l 1,0 0,1 -1,0 z M 19,13 l 1,0 0,1 -1,0 z M 21,13 l 1,0 0,1 -1,0 z M 23,13 l 1,0 0,1 -1,0 z M 0,14 l 1,0 0,1 -1,0 z M 2,14 l 1,0 0,1 -1,0 z M 4,14 l 1,0 0,1 -1,0 z M 6,14 l 1,0 0,1 -1,0 z M 8,14 l 1,0 0,1 -1,0 z M 9,14 l 1,0 0,1 -1,0 z M 12,14 l 1,0 0,1 -1,0 z M 14,14 l 1,0 0,1 -1,0 z M 15,14 l 1,0 0,1 -1,0 z M 16,14 l 1,0 0,1 -1,0 z M 17,14 l 1,0 0,1 -1,0 z M 18,14 l 1,0 0,1 -1,0 z M 19,14 l 1,0 0,1 -1,0 z M 20,14 l 1,0 0,1 -1,0 z M 21,14 l 1,0 0,1 -1,0 z M 23,14 l 1,0 0,1 -1,0 z M 24,14 l 1,0 0,1 -1,0 z M 0,15 l 1,0 0,1 -1,0 z M 2,15 l 1,0 0,1 -1,0 z M 3,15 l 1,0 0,1 -1,0 z M 8,15 l 1,0 0,1 -1,0 z M 10,15 l 1,0 0,1 -1,0 z M 12,15 l 1,0 0,1 -1,0 z M 14,15 l 1,0 0,1 -1,0 z M 16,15 l 1,0 0,1 -1,0 z M 18,15 l 1,0 0,1 -1,0 z M 19,15 l 1,0 0,1 -1,0 z M 20,15 l 1,0 0,1 -1,0 z M 24,15 l 1,0 0,1 -1,0 z M 0,16 l 1,0 0,1 -1,0 z M 2,16 l 1,0 0,1 -1,0 z M 5,16 l 1,0 0,1 -1,0 z M 6,16 l 1,0 0,1 -1,0 z M 9,16 l 1,0 0,1 -1,0 z M 10,16 l 1,0 0,1 -1,0 z M 13,16 l 1,0 0,1 -1,0 z M 14,16 l 1,0 0,1 -1,0 z M 16,16 l 1,0 0,1 -1,0 z M 17,16 l 1,0 0,1 -1,0 z M 18,16 l 1,0 0,1 -1,0 z M 19,16 l 1,0 0,1 -1,0 z M 20,16 l 1,0 0,1 -1,0 z M 22,16 l 1,0 0,1 -1,0 z M 8,17 l 1,0 0,1 -1,0 z M 9,17 l 1,0 0,1 -1,0 z M 10,17 l 1,0 0,1 -1,0 z M 11,17 l 1,0 0,1 -1,0 z M 13,17 l 1,0 0,1 -1,0 z M 15,17 l 1,0 0,1 -1,0 z M 16,17 l 1,0 0,1 -1,0 z M 20,17 l 1,0 0,1 -1,0 z M 21,17 l 1,0 0,1 -1,0 z M 0,18 l 1,0 0,1 -1,0 z M 1,18 l 1,0 0,1 -1,0 z M 2,18 l 1,0 0,1 -1,0 z M 3,18 l 1,0 0,1 -1,0 z M 4,18 l 1,0 0,1 -1,0 z M 5,18 l 1,0 0,1 -1,0 z M 6,18 l 1,0 0,1 -1,0 z M 9,18 l 1,0 0,1 -1,0 z M 12,18 l 1,0 0,1 -1,0 z M 14,18 l 1,0 0,1 -1,0 z M 16,18 l 1,0 0,1 -1,0 z M 18,18 l 1,0 0,1 -1,0 z M 20,18 l 1,0 0,1 -1,0 z M 22,18 l 1,0 0,1 -1,0 z M 23,18 l 1,0 0,1 -1,0 z M 24,18 l 1,0 0,1 -1,0 z M 0,19 l 1,0 0,1 -1,0 z M 6,19 l 1,0 0,1 -1,0 z M 8,19 l 1,0 0,1 -1,0 z M 9,19 l 1,0 0,1 -1,0 z M 12,19 l 1,0 0,1 -1,0 z M 16,19 l 1,0 0,1 -1,0 z M 20,19 l 1,0 0,1 -1,0 z M 21,19 l 1,0 0,1 -1,0 z M 0,20 l 1,0 0,1 -1,0 z M 2,20 l 1,0 0,1 -1,0 z M 3,20 l 1,0 0,1 -1,0 z M 4,20 l 1,0 0,1 -1,0 z M 6,20 l 1,0 0,1 -1,0 z M 8,20 l 1,0 0,1 -1,0 z M 13,20 l 1,0 0,1 -1,0 z M 15,20 l 1,0 0,1 -1,0 z M 16,20 l 1,0 0,1 -1,0 z M 17,20 l 1,0 0,1 -1,0 z M 18,20 l 1,0 0,1 -1,0 z M 19,20 l 1,0 0,1 -1,0 z M 20,20 l 1,0 0,1 -1,0 z M 22,20 l 1,0 0,1 -1,0 z M 0,21 l 1,0 0,1 -1,0 z M 2,21 l 1,0 0,1 -1,0 z M 3,21 l 1,0 0,1 -1,0 z M 4,21 l 1,0 0,1 -1,0 z M 6,21 l 1,0 0,1 -1,0 z M 8,21 l 1,0 0,1 -1,0 z M 9,21 l 1,0 0,1 -1,0 z M 11,21 l 1,0 0,1 -1,0 z M 13,21 l 1,0 0,1 -1,0 z M 15,21 l 1,0 0,1 -1,0 z M 17,21 l 1,0 0,1 -1,0 z M 18,21 l 1,0 0,1 -1,0 z M 20,21 l 1,0 0,1 -1,0 z M 21,21 l 1,0 0,1 -1,0 z M 22,21 l 1,0 0,1 -1,0 z M 23,21 l 1,0 0,1 -1,0 z M 24,21 l 1,0 0,1 -1,0 z M 0,22 l 1,0 0,1 -1,0 z M 2,22 l 1,0 0,1 -1,0 z M 3,22 l 1,0 0,1 -1,0 z M 4,22 l 1,0 0,1 -1,0 z M 6,22 l 1,0 0,1 -1,0 z M 8,22 l 1,0 0,1 -1,0 z M 9,22 l 1,0 0,1 -1,0 z M 13,22 l 1,0 0,1 -1,0 z M 14,22 l 1,0 0,1 -1,0 z M 16,22 l 1,0 0,1 -1,0 z M 21,22 l 1,0 0,1 -1,0 z M 22,22 l 1,0 0,1 -1,0 z M 24,22 l 1,0 0,1 -1,0 z M 0,23 l 1,0 0,1 -1,0 z M 6,23 l 1,0 0,1 -1,0 z M 10,23 l 1,0 0,1 -1,0 z M 12,23 l 1,0 0,1 -1,0 z M 15,23 l 1,0 0,1 -1,0 z M 16,23 l 1,0 0,1 -1,0 z M 18,23 l 1,0 0,1 -1,0 z M 19,23 l 1,0 0,1 -1,0 z M 20,23 l 1,0 0,1 -1,0 z M 21,23 l 1,0 0,1 -1,0 z M 24,23 l 1,0 0,1 -1,0 z M 0,24 l 1,0 0,1 -1,0 z M 1,24 l 1,0 0,1 -1,0 z M 2,24 l 1,0 0,1 -1,0 z M 3,24 l 1,0 0,1 -1,0 z M 4,24 l 1,0 0,1 -1,0 z M 5,24 l 1,0 0,1 -1,0 z M 6,24 l 1,0 0,1 -1,0 z M 8,24 l 1,0 0,1 -1,0 z M 9,24 l 1,0 0,1 -1,0 z M 10,24 l 1,0 0,1 -1,0 z M 12,24 l 1,0 0,1 -1,0 z M 13,24 l 1,0 0,1 -1,0 z M 14,24 l 1,0 0,1 -1,0 z M 19,24 l 1,0 0,1 -1,0 z M 20,24 l 1,0 0,1 -1,0 z M 21,24 l 1,0 0,1 -1,0 z M 22,24 l 1,0 0,1 -1,0 z M 23,24 l 1,0 0,1 -1,0 z M 24,24 l 1,0 0,1 -1,0 z " />
+	</g>
+</svg>
+          <span class="qr-caption">Scan to Preview</span>
+        </div>
+      </div>
+
       <section>
         <div class="section-num">SECTION 01</div>
         <h2>Executive Summary</h2>
         <p>
-          Fitbloc Gym operates a fully air-conditioned commercial strength and conditioning facility with ceiling fans, biometric Face ID entry, commercial equipment, and twelve included member amenities at 2/F Doña Maria Bldg., Brgy. Tagas, Daraga, Albay—reflected in its <strong>5.0-star rating across 33 verified Google Maps reviews</strong>.
+          Fitbloc Gym operates an air-conditioned commercial strength and conditioning facility with ceiling fans, facial recognition entry, commercial equipment, and twelve included member amenities at 2/F Doña Maria Bldg., Brgy. Tagas, Daraga, Albay—reflected in its <strong>5.0-star rating across 33 verified Google Maps reviews</strong>.
         </p>
         <p>
-          While Fitbloc Gym already maintains an active, responsive presence on social media, prospective members searching Google or AI search tools for a commercial gym in Daraga currently do not have a dedicated, owned website where they can explore the facility in one organized destination. This proposal outlines a straightforward, fixed-fee engagement to launch Fitbloc’s official showcase website—with a working interactive preview currently hosted at <strong>₱0 at the moment</strong>—giving Fitbloc full ownership of its custom source code and domain, backed by three (3) months of complimentary post-launch technical support and warranty.
+          While Fitbloc Gym already maintains an active, responsive presence on social media, prospective members searching Google or AI search tools for a gym in Daraga currently do not have a dedicated, owned website where they can explore the facility in one organized destination. This proposal outlines a straightforward, fixed-fee engagement to launch Fitbloc’s official showcase website—starting from a working preview currently hosted at <strong>₱0 at the moment</strong>—with full freedom to customize every asset and section at no extra cost, 100% ownership of source code and domain, and three (3) months of complimentary post-launch technical support and warranty.
         </p>
       </section>
 
@@ -548,7 +730,7 @@
       <section>
         <div class="section-num">SECTION 03</div>
         <h2>Scope of Work &amp; Investment Schedule (PHP)</h2>
-        <p>Both packages are structured as <strong>one-time showcase website fees</strong> with zero mandatory monthly retainers and at least <strong>3 months (90 days)</strong> of post-launch technical support and warranty included.</p>
+        <p>Both packages are structured as <strong>one-time showcase website fees</strong> with zero mandatory monthly retainers, free pre-launch customization with Fitbloc’s own assets, and <strong>3 months (90 days)</strong> of post-launch technical support and warranty included.</p>
         <table>
           <thead>
             <tr>
@@ -572,6 +754,11 @@
               <td>Custom React + TypeScript + GSAP/Lenis Flagship Showcase Website (Live Preview Ready)</td>
               <td class="num">Included</td>
               <td class="num recommended-col">Included</td>
+            </tr>
+            <tr>
+              <td>Full Pre-Launch Customization &amp; Swapping of Fitbloc’s Official Photos, Videos, Copy &amp; Layout</td>
+              <td class="num">Included (Free)</td>
+              <td class="num recommended-col">Included (Free)</td>
             </tr>
             <tr>
               <td>28s Chaptered Floor Walkthrough, Interactive Gallery &amp; Verified 5.0★ Reviews</td>
@@ -626,20 +813,20 @@
         <div class="sprint-grid">
           <div class="sprint-card">
             <div class="sprint-phase">PHASE 01 · DAYS 1–2</div>
-            <h3>Content, Copy &amp; Domain Alignment</h3>
+            <h3>Asset Swaps, Copy &amp; Domain</h3>
             <ul>
-              <li>Confirm final copy, club photos, operating details, and any Tier 2 rate, coach, or class schedule showcase details.</li>
+              <li>Receive Fitbloc’s preferred photos, videos, copy edits, or layout adjustments (included free) plus any Tier 2 rate, coach, or class schedule details.</li>
               <li>Connect Fitbloc’s purchased custom domain DNS records and verify SSL certificate readiness.</li>
-              <li>Lock pre-launch revision checklist prior to final build pass.</li>
+              <li>Align final visual direction before the pre-launch build pass.</li>
             </ul>
           </div>
           <div class="sprint-card">
             <div class="sprint-phase">PHASE 02 · DAYS 3–5</div>
             <h3>Refinement &amp; Cross-Device QA</h3>
             <ul>
-              <li>Apply approved copy/visual revisions and build Tier 2 expanded showcase sections and analytics (if selected).</li>
+              <li>Apply all requested showcase revisions and build Tier 2 expanded sections and click analytics (if selected).</li>
               <li>Verify responsive layout, tap targets, video playback, and load performance across iOS Safari, Android Chrome, and desktop.</li>
-              <li>Complete final client preview sign-off before production cutover.</li>
+              <li>Complete final client preview approval before production cutover.</li>
             </ul>
           </div>
           <div class="sprint-card">
@@ -659,14 +846,15 @@
         <h2>Commercial Terms, Ownership &amp; Data Privacy</h2>
         <div class="terms-box">
           <ul>
+            <li><strong>Preview Concept &amp; Free Pre-Launch Customization:</strong> The live preview at <code>https://fitbloc.vercel.app</code> is an example built strictly from publicly available Fitbloc Gym information so management can review a working concept. Prior to launch, Fitbloc Gym has full freedom to revise wording, adjust layout/sections, or replace any photos or videos with its own official assets at <strong>zero extra charge</strong>.</li>
             <li><strong>Payment Milestones:</strong> 50% down payment upon written approval to begin Phase 1 (₱4,250 for Tier 1 or ₱7,650 for Tier 2); 50% final balance upon verified live deployment and handover. Payable via Bank Transfer, GCash, Maya, or Cash.</li>
             <li><strong>100% Ownership Transfer:</strong> Upon final settlement, Fitbloc Gym owns 100% of the custom source code, GitHub repository, provided/integrated media assets, and custom domain.</li>
             <li><strong>Hosting, Domain &amp; Post-Warranty Options:</strong> The interactive preview is hosted at ₱0 at the moment. Fitbloc Gym pays for and owns its custom domain directly. After the 3-month complimentary warranty, there is zero lock-in: Fitbloc may self-manage its repository/hosting or opt into per-request updates or an optional light maintenance plan.</li>
-            <li><strong>Warranty &amp; Revisions:</strong> Includes up to two (2) structured pre-launch revision cycles plus <strong>three (3) months (90 days)</strong> of complimentary post-launch technical support and bug-fix warranty covering layout issues, broken links, browser compatibility fixes, and uptime assistance.</li>
+            <li><strong>Post-Launch Technical Support &amp; Warranty:</strong> All packages include <strong>three (3) months (90 days)</strong> of complimentary post-launch technical support and bug-fix warranty covering layout issues, broken links, browser compatibility fixes, and uptime assistance.</li>
             <li><strong>Philippine Data Privacy Act (RA 10173):</strong> The website operates strictly as an informational showcase with zero stored member databases, zero stored payment records, and zero intrusive third-party ad trackers. Direct inquiries route to Fitbloc Gym’s official Messenger, phone, and email channels.</li>
             <li><strong>Explicit Scope Exclusions:</strong> This proposal covers the showcase website only. It excludes member management databases, online payment gateways or e-wallet integrations, staff portals, paid ad management, and on-site photography/videography—any of which may be quoted separately if needed later.</li>
-            <li><strong>Client Responsibilities &amp; Timeline Dependency:</strong> The 3 to 7 day delivery window begins once the 50% kickoff payment, domain registrar access, and requested copy/media approvals are received. Delays in feedback or asset delivery adjust the target launch date accordingly.</li>
-            <li><strong>Change Request Policy:</strong> Minor copy, photo, or spacing adjustments fall under the two (2) pre-launch revision rounds. Requests for brand-new pages, backend integrations, or structural additions outside the chosen tier will be quoted separately for approval before work begins.</li>
+            <li><strong>Client Responsibilities &amp; Timeline Dependency:</strong> The 3 to 7 day delivery window begins once the 50% kickoff payment, domain registrar access, and Fitbloc’s preferred copy/media assets are received. Delays in feedback or asset delivery adjust the target launch date accordingly.</li>
+            <li><strong>Change Request Policy:</strong> All showcase copy, media, color, and layout edits before launch are included at no extra charge. Only brand-new custom backend systems, databases, or third-party integrations outside the showcase website scope would be quoted separately for approval before work begins.</li>
             <li><strong>Confidentiality &amp; Portfolio Display:</strong> Non-public business information shared during the engagement remains strictly confidential. Upon live launch, Sean Jerve Rebancos may display the publicly live website as a completed project in his personal engineering portfolio.</li>
           </ul>
         </div>
@@ -680,11 +868,11 @@
         <div class="tier-check-row">
           <div class="tier-check">
             <span class="checkbox-box" aria-hidden="true"></span>
-            <div><strong>Tier 1 — Flagship Showcase Website</strong><br />₱8,500 · 3–5 Days · 3-Month Support &amp; Warranty</div>
+            <div><strong>Tier 1 — Flagship Showcase Website</strong><br />₱8,500 · 3–5 Days · Free Pre-Launch Customization · 3-Mo Support</div>
           </div>
           <div class="tier-check">
             <span class="checkbox-box" aria-hidden="true"></span>
-            <div><strong>Tier 2 — Complete Showcase Website</strong><br />₱15,300 · 5–7 Days · 3-Month Support &amp; Warranty</div>
+            <div><strong>Tier 2 — Complete Showcase Website</strong><br />₱15,300 · 5–7 Days · Free Pre-Launch Customization · 3-Mo Support</div>
           </div>
         </div>
 
