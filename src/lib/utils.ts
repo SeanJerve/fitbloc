@@ -78,6 +78,6 @@ export function buildFitblocMessengerUrl(message: string): string {
 }
 
 export function buildSeanConfirmMessengerUrl(tierName: string, pricePhp: number): string {
-  const text = `Hi Sean! Fitbloc Gym Daraga would like to proceed with ${tierName} (PHP ${pricePhp.toLocaleString('en-PH')}). Let us schedule Sprint 1 kickoff.`;
+  const text = `Hi Sean! Fitbloc Gym Daraga would like to proceed with ${tierName} (PHP ${pricePhp.toLocaleString('en-PH')}). Let us schedule Phase 1 kickoff.`;
   return `https://m.me/seanjerve?text=${encodeURIComponent(text)}`;
 }

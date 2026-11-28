@@ -16,7 +16,7 @@ import { buildFitblocMessengerUrl, cn, getManilaClubStatus } from '@/lib/utils';
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
 interface FlagshipViewProps {
-  onSwitchView: (view: 'flagship' | 'proposal' | 'portal' | 'admin') => void;
+  onSwitchView: (view: 'flagship' | 'proposal') => void;
   onScrollTop: () => void;
 }
 
@@ -390,20 +390,6 @@ export function FlagshipView({ onSwitchView, onScrollTop }: FlagshipViewProps) {
                 className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center px-2.5 hover:text-zinc-200 cursor-pointer transition-colors"
               >
                 Proposal
-              </button>
-              <button
-                type="button"
-                onClick={() => onSwitchView('portal')}
-                className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center px-2.5 hover:text-zinc-200 cursor-pointer transition-colors"
-              >
-                Member Pass
-              </button>
-              <button
-                type="button"
-                onClick={() => onSwitchView('admin')}
-                className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center px-2.5 hover:text-zinc-200 cursor-pointer transition-colors"
-              >
-                Staff
               </button>
               <button
                 type="button"

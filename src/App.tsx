@@ -6,43 +6,24 @@ import Lenis from 'lenis';
 import { ArrowLeft, ArrowUpRight } from 'lucide-react';
 import { Toaster } from 'sonner';
 import { Button } from '@/components/ui/button';
-import { AdminView } from '@/components/fitbloc/AdminView';
 import { FitblocMark } from '@/components/fitbloc/FitblocMark';
 import { FlagshipView } from '@/components/fitbloc/FlagshipView';
-import { PortalView } from '@/components/fitbloc/PortalView';
 import { ProposalView } from '@/components/fitbloc/ProposalView';
-import { FITBLOC_CONTACT, type GuestPassRecord } from '@/data/fitblocData';
+import { FITBLOC_CONTACT } from '@/data/fitblocData';
 import { buildFitblocMessengerUrl, cn } from '@/lib/utils';
 
 gsap.registerPlugin(ScrollTrigger);
 gsap.defaults({ ease: 'power3.out', duration: 0.85 });
 
-type AppSurface = 'flagship' | 'proposal' | 'portal' | 'admin';
-
-const SUITE_TABS: { id: AppSurface; label: string }[] = [
-  { id: 'proposal', label: 'Proposal' },
-  { id: 'portal', label: 'Member Pass' },
-  { id: 'admin', label: 'Staff Console' },
-];
+type AppSurface = 'flagship' | 'proposal';
 
 const MESSENGER_CTA = buildFitblocMessengerUrl(
   'Hi Fitbloc Gym Daraga! I would like to book a free fitness assessment and ask about current membership rates.'
 );
 
-function loadSavedPass(): GuestPassRecord | null {
-  try {
-    const raw = localStorage.getItem('fitbloc_guest_pass');
-    return raw ? (JSON.parse(raw) as GuestPassRecord) : null;
-  } catch (err) {
-    console.warn('Unable to read saved Fitbloc pass:', err);
-    return null;
-  }
-}
-
 export function App() {
   const [activeSurface, setActiveSurface] = React.useState<AppSurface>('flagship');
   const [isScrolled, setIsScrolled] = React.useState(false);
-  const [activePass, setActivePass] = React.useState<GuestPassRecord | null>(() => loadSavedPass());
   const lenisRef = React.useRef<Lenis | null>(null);
 
   React.useEffect(() => {
@@ -101,31 +82,6 @@ export function App() {
     scrollToTop();
   };
 
-  const handlePassIssued = (pass: GuestPassRecord) => {
-    setActivePass(pass);
-    try {
-      localStorage.setItem('fitbloc_guest_pass', JSON.stringify(pass));
-    } catch (err) {
-      console.warn('Unable to persist guest pass:', err);
-    }
-  };
-
-  const handleVerifyGcash = (refNumber: string) => {
-    const updated: GuestPassRecord = activePass
-      ? { ...activePass, verifiedGcashRef: refNumber }
-      : {
-          passId: 'FB-2026-8942-DG',
-          memberName: 'Walk-In Assessment Guest',
-          maskedPhone: 'Not provided',
-          goal: 'Build strength & muscle',
-          visitTime: 'After work (5 PM to 9 PM)',
-          tier: 'GCash Verified Day Pass',
-          verifiedGcashRef: refNumber,
-          createdAt: new Date().toISOString(),
-        };
-    handlePassIssued(updated);
-  };
-
   const isFlagship = activeSurface === 'flagship';
 
   return (
@@ -158,34 +114,6 @@ export function App() {
             >
               <FitblocMark className="h-7 sm:h-8 w-auto text-chalk" />
             </button>
-
-            {!isFlagship && (
-              <nav aria-label="Client proposal suite navigation" className="hidden md:flex items-center gap-7">
-                {SUITE_TABS.map((tab) => {
-                  const active = activeSurface === tab.id;
-                  return (
-                    <button
-                      key={tab.id}
-                      type="button"
-                      onClick={() => switchView(tab.id)}
-                      className={cn(
-                        'relative min-h-[44px] px-1 text-xs font-medium tracking-wide cursor-pointer transition-colors',
-                        active ? 'text-chalk' : 'text-zinc-500 hover:text-zinc-200'
-                      )}
-                    >
-                      {tab.label}
-                      {active && (
-                        <motion.span
-                          layoutId="suite-editorial-line"
-                          transition={{ type: 'spring', stiffness: 420, damping: 32 }}
-                          className="absolute inset-x-0 bottom-1.5 h-px bg-chalk"
-                        />
-                      )}
-                    </button>
-                  );
-                })}
-              </nav>
-            )}
 
             <div className="flex items-center gap-2 sm:gap-3">
               {isFlagship ? (
@@ -226,14 +154,6 @@ export function App() {
                 <FlagshipView onSwitchView={switchView} onScrollTop={scrollToTop} />
               )}
               {activeSurface === 'proposal' && <ProposalView onSwitchView={switchView} />}
-              {activeSurface === 'portal' && (
-                <PortalView
-                  activePass={activePass}
-                  onVerifyGcash={handleVerifyGcash}
-                  onSwitchView={switchView}
-                />
-              )}
-              {activeSurface === 'admin' && <AdminView activePass={activePass} />}
             </motion.div>
           </AnimatePresence>
         </main>

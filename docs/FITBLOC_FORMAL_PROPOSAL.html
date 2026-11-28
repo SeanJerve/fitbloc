@@ -3,7 +3,8 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Formal Web Architecture Proposal | Fitbloc Gym Daraga × Saentax</title>
+    <title>Formal Website Showcase Proposal | Fitbloc Gym Daraga — Sean Jerve Rebancos</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -55,6 +56,30 @@
         font-family: "JetBrains Mono", monospace;
         font-size: 12px;
         color: #a1a1aa;
+      }
+
+      .toolbar-actions {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .toolbar-link {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 44px;
+        padding: 10px 16px;
+        border-radius: 999px;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        color: #f4f4f5;
+        text-decoration: none;
+        font-size: 13px;
+        font-weight: 500;
+      }
+
+      .toolbar-link:hover {
+        background: rgba(255, 255, 255, 0.08);
       }
 
       .toolbar-btn {
@@ -171,6 +196,7 @@
         margin-top: 2px;
         font-size: 11.5px;
         color: var(--ink-muted);
+        line-height: 1.4;
       }
 
       section {
@@ -295,12 +321,16 @@
       }
 
       .terms-box li {
-        margin-bottom: 8px;
+        margin-bottom: 9px;
+      }
+
+      .terms-box li:last-child {
+        margin-bottom: 0;
       }
 
       .tier-check-row {
         display: grid;
-        grid-template-columns: repeat(3, minmax(0, 1fr));
+        grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 12px;
         margin: 14px 0 24px;
       }
@@ -311,7 +341,7 @@
         gap: 10px;
         border: 1px solid var(--border);
         background: #ffffff;
-        padding: 12px;
+        padding: 14px;
         font-size: 12.5px;
       }
 
@@ -354,6 +384,15 @@
       }
 
       @media (max-width: 780px) {
+        .toolbar {
+          flex-direction: column;
+          align-items: flex-start;
+          padding: 12px 16px;
+        }
+        .toolbar-actions {
+          width: 100%;
+          justify-content: space-between;
+        }
         .sheet {
           margin: 0;
           padding: 28px 20px;
@@ -408,8 +447,11 @@
   </head>
   <body>
     <div class="toolbar">
-      <div class="toolbar-meta">PROPOSAL REF: FITBLOC-2026-01 · FITBLOC GYM DARAGA × SAENTAX</div>
-      <button type="button" class="toolbar-btn" onclick="window.print()">Print / Save Formal PDF</button>
+      <div class="toolbar-meta">PROPOSAL REF: FITBLOC-2026-01 · FITBLOC GYM DARAGA · PREPARED BY SEAN JERVE REBANCOS</div>
+      <div class="toolbar-actions">
+        <a href="/" class="toolbar-link">Open Live Preview</a>
+        <button type="button" class="toolbar-btn" onclick="window.print()">Print / Save Formal PDF</button>
+      </div>
     </div>
 
     <main class="sheet">
@@ -423,7 +465,7 @@
             </g>
           </svg>
           <div>
-            <h1 class="doc-title">Web Architecture &amp; Conversion Proposal</h1>
+            <h1 class="doc-title">Website Showcase Proposal</h1>
             <p class="doc-subtitle">Prepared exclusively for Fitbloc Gym Daraga, Albay</p>
           </div>
         </div>
@@ -443,17 +485,17 @@
         <div class="meta-cell">
           <div class="meta-label">Prepared By</div>
           <div class="meta-value">Sean Jerve Rebancos</div>
-          <div class="meta-sub">Full-Stack Systems Architect, Saentax</div>
+          <div class="meta-sub">Web Developer &amp; Systems Architect</div>
         </div>
         <div class="meta-cell">
-          <div class="meta-label">Edge Hosting</div>
-          <div class="meta-value">₱0 / month</div>
-          <div class="meta-sub">Vercel Global Edge CDN + SSL</div>
+          <div class="meta-label">Hosting &amp; Domain</div>
+          <div class="meta-value">₱0 (Preview)</div>
+          <div class="meta-sub">Client pays domain; ongoing hosting depends on maintenance setup</div>
         </div>
         <div class="meta-cell">
           <div class="meta-label">Delivery Window</div>
-          <div class="meta-value">3 to 14 Days</div>
-          <div class="meta-sub">Interactive preview ready today</div>
+          <div class="meta-value">3 to 7 Days</div>
+          <div class="meta-sub">Interactive preview ready · 3-month warranty</div>
         </div>
       </div>
 
@@ -461,49 +503,43 @@
         <div class="section-num">SECTION 01</div>
         <h2>Executive Summary</h2>
         <p>
-          Fitbloc Gym already sets the physical benchmark in Daraga, Albay: a fully air-conditioned commercial strength floor with ceiling fans, biometric Face ID entry, well-maintained machines, twelve included member amenities, and a <strong>5.0-star rating across 33 verified Google Maps reviews</strong>.
+          Fitbloc Gym operates a fully air-conditioned commercial strength and conditioning facility with ceiling fans, biometric Face ID entry, commercial equipment, and twelve included member amenities at 2/F Doña Maria Bldg., Brgy. Tagas, Daraga, Albay—reflected in its <strong>5.0-star rating across 33 verified Google Maps reviews</strong>.
         </p>
         <p>
-          Despite that operational quality, prospective members searching Google or AI assistants for a commercial gym in Daraga currently hit social feeds instead of an owned, search-indexed website, while reception answers repetitive inquiries on hours, location, and first-visit assessments. This proposal establishes a fixed-fee path to launch Fitbloc’s dedicated flagship site, streamline Messenger bookings, and optionally add digital member pass and reception infrastructure at <strong>₱0/month recurring hosting cost</strong>.
+          While Fitbloc Gym already maintains an active, responsive presence on social media, prospective members searching Google or AI search tools for a commercial gym in Daraga currently do not have a dedicated, owned website where they can explore the facility in one organized destination. This proposal outlines a straightforward, fixed-fee engagement to launch Fitbloc’s official showcase website—with a working interactive preview currently hosted at <strong>₱0 at the moment</strong>—giving Fitbloc full ownership of its custom source code and domain, backed by three (3) months of complimentary post-launch technical support and warranty.
         </p>
       </section>
 
       <section>
         <div class="section-num">SECTION 02</div>
-        <h2>Digital Presence &amp; Conversion Audit</h2>
+        <h2>Digital Presence Audit</h2>
         <table>
           <thead>
             <tr>
-              <th style="width: 19%">Audit Area</th>
-              <th style="width: 27%">Current State</th>
-              <th style="width: 27%">Business Impact</th>
-              <th style="width: 27%">Engineered Solution</th>
+              <th style="width: 21%">Area</th>
+              <th style="width: 26%">Current State</th>
+              <th style="width: 26%">Practical Opportunity</th>
+              <th style="width: 27%">Showcase Solution</th>
             </tr>
           </thead>
           <tbody>
             <tr>
               <td><strong>Search &amp; AI Discovery</strong></td>
-              <td>No dedicated domain indexed for local Daraga/Albay gym queries.</td>
-              <td>High-intent searchers default to third-party listings or competing pages.</td>
-              <td>Owned flagship website with ExerciseGym JSON-LD, sitemap.xml, and /llms.txt AI manifest.</td>
+              <td>No dedicated website domain indexed for local Daraga or Albay gym searches.</td>
+              <td>Allow prospective members searching Google or AI tools to reach an official Fitbloc website directly beyond social feeds.</td>
+              <td>Custom flagship website configured with ExerciseGym JSON-LD schema, sitemap.xml, and /llms.txt AI manifest.</td>
             </tr>
             <tr>
-              <td><strong>Visual Floor Trust</strong></td>
-              <td>Equipment photos, Face ID perks, and hours are scattered across feeds.</td>
-              <td>First-time visitors hesitate before walking up to 2/F Doña Maria Building.</td>
-              <td>Chaptered 28-second floor walkthrough, interactive equipment gallery, and live verified 5.0★ reviews.</td>
+              <td><strong>Centralized Facility Showcase</strong></td>
+              <td>Equipment photos, amenities, hours, and member feedback are spread across separate social posts and map listings.</td>
+              <td>Give first-time visitors one clean destination to inspect the actual training floor, equipment, and amenities before visiting.</td>
+              <td>28-second chaptered floor walkthrough, interactive equipment gallery, 12-amenity breakdown, and verified 5.0★ Google reviews.</td>
             </tr>
             <tr>
-              <td><strong>Front-Desk Friction</strong></td>
-              <td>Manual back-and-forth Messenger replies for hours, parking, and visits.</td>
-              <td>Delayed replies during 5:00 PM–9:00 PM peak hours lower conversion.</td>
-              <td>Live Asia/Manila 12-hour schedule, monochrome map, and 1-tap pre-filled Messenger booking link.</td>
-            </tr>
-            <tr>
-              <td><strong>Pass &amp; E-Wallet Flow</strong></td>
-              <td>Manual walk-in tracking and GCash/Maya screenshot checks at peak rush.</td>
-              <td>Reception bottlenecks for students, transient lifters, and renewals.</td>
-              <td>Optional Tier 2 Digital Member Pass Portal &amp; Tier 3 Staff Console with RA 10173 PII masking.</td>
+              <td><strong>Location &amp; Schedule Clarity</strong></td>
+              <td>Visitors switch between pages to confirm exact operating hours, building floor location, and inquiry links.</td>
+              <td>Support Fitbloc’s already responsive front-desk Messenger team with instant, always-current club information on any device.</td>
+              <td>Live Asia/Manila 12-hour open status, embedded Google Map pin, first-visit FAQ, and direct 1-tap Messenger shortcut.</td>
             </tr>
           </tbody>
         </table>
@@ -512,125 +548,107 @@
       <section>
         <div class="section-num">SECTION 03</div>
         <h2>Scope of Work &amp; Investment Schedule (PHP)</h2>
-        <p>All tiers are structured as <strong>one-time project fees</strong> with zero mandatory monthly agency retainers.</p>
+        <p>Both packages are structured as <strong>one-time showcase website fees</strong> with zero mandatory monthly retainers and at least <strong>3 months (90 days)</strong> of post-launch technical support and warranty included.</p>
         <table>
           <thead>
             <tr>
-              <th style="width: 43%">Deliverable / Capability</th>
-              <th style="width: 19%; text-align: right">Tier 1<br />Flagship Site</th>
-              <th class="recommended-col" style="width: 19%; text-align: right">Tier 2 (Recommended)<br />Pass &amp; Portal</th>
-              <th style="width: 19%; text-align: right">Tier 3<br />Operations Suite</th>
+              <th style="width: 54%">Deliverable / Capability</th>
+              <th style="width: 23%; text-align: right">Tier 1<br />Flagship Showcase</th>
+              <th class="recommended-col" style="width: 23%; text-align: right">Tier 2 (Recommended)<br />Complete Showcase</th>
             </tr>
           </thead>
           <tbody>
             <tr class="price-row">
               <td>One-Time Investment (PHP)</td>
-              <td class="num">₱15,000</td>
-              <td class="num recommended-col">₱35,000</td>
-              <td class="num">₱65,000</td>
+              <td class="num">₱8,500</td>
+              <td class="num recommended-col">₱15,300</td>
             </tr>
             <tr>
               <td>Delivery Timeline</td>
               <td class="num">3–5 Days</td>
-              <td class="num recommended-col">7–10 Days</td>
-              <td class="num">12–14 Days</td>
+              <td class="num recommended-col">5–7 Days</td>
             </tr>
             <tr>
-              <td>Custom React + TypeScript + GSAP/Lenis Flagship Site</td>
+              <td>Custom React + TypeScript + GSAP/Lenis Flagship Showcase Website (Live Preview Ready)</td>
               <td class="num">Included</td>
               <td class="num recommended-col">Included</td>
-              <td class="num">Included</td>
             </tr>
             <tr>
-              <td>28s Chaptered Floor Walkthrough &amp; Interactive Gallery</td>
+              <td>28s Chaptered Floor Walkthrough, Interactive Gallery &amp; Verified 5.0★ Reviews</td>
               <td class="num">Included</td>
               <td class="num recommended-col">Included</td>
-              <td class="num">Included</td>
             </tr>
             <tr>
-              <td>Live 12-Hr PHT Schedule, Monochrome Map &amp; 1-Tap Messenger</td>
+              <td>Live 12-Hr PHT Schedule, Embedded Google Map, First-Visit FAQ &amp; 1-Tap Messenger Link</td>
               <td class="num">Included</td>
               <td class="num recommended-col">Included</td>
-              <td class="num">Included</td>
             </tr>
             <tr>
-              <td>Local SEO (ExerciseGym JSON-LD, Sitemap, /llms.txt) + Domain Setup*</td>
+              <td>Local SEO (ExerciseGym JSON-LD, Sitemap, /llms.txt) &amp; Custom Domain DNS Connection*</td>
               <td class="num">Included</td>
               <td class="num recommended-col">Included</td>
-              <td class="num">Included</td>
             </tr>
             <tr>
-              <td>Digital Member Pass Portal &amp; Assessment Booking Sync</td>
+              <td>Expanded Showcase Sections (Informational Membership/Walk-In Rates, Coaches &amp; Group Class Schedule)</td>
               <td class="num">—</td>
               <td class="num recommended-col">Included</td>
-              <td class="num">Included</td>
             </tr>
             <tr>
-              <td>GCash &amp; Maya Reference Pre-Check + Official Rate Matrix</td>
+              <td>Google Search Console Verification, Google Business Profile Alignment &amp; Social Share Preview Cards</td>
               <td class="num">—</td>
               <td class="num recommended-col">Included</td>
-              <td class="num">Included</td>
             </tr>
             <tr>
-              <td>Staff Reception Console, Pass Lookup &amp; Live Occupancy</td>
+              <td>Privacy-Friendly Visit &amp; Click Analytics (Google Maps &amp; Messenger Tap Tracking)</td>
               <td class="num">—</td>
-              <td class="num recommended-col">—</td>
-              <td class="num">Included</td>
+              <td class="num recommended-col">Included</td>
             </tr>
             <tr>
-              <td>Supabase PostgreSQL RLS Database (RA 10173 Masked) &amp; Coach Booking</td>
+              <td>Scheduled Content &amp; Media Updates (Up to 2 updates/month during the 3-month support window)</td>
               <td class="num">—</td>
-              <td class="num recommended-col">—</td>
-              <td class="num">Included</td>
+              <td class="num recommended-col">Included</td>
             </tr>
             <tr>
-              <td>On-Site Staff Walkthrough at 2/F Doña Maria Building</td>
-              <td class="num">—</td>
-              <td class="num recommended-col">Optional</td>
-              <td class="num">Included</td>
-            </tr>
-            <tr>
-              <td>Post-Launch Technical Support &amp; Warranty</td>
-              <td class="num">14 Days</td>
-              <td class="num recommended-col">30 Days</td>
-              <td class="num">30 Days</td>
+              <td>Post-Launch Technical Support &amp; Bug-Fix Warranty</td>
+              <td class="num">3 Months (90 Days)</td>
+              <td class="num recommended-col">3 Months (90 Days)</td>
             </tr>
           </tbody>
         </table>
         <p class="footnote">
-          *Custom domain registration (e.g., fitblocgym.ph or fitblocgym.com, approx. ₱700–₱2,000/year) is billed directly to Fitbloc Gym so management retains 100% ownership.
+          *Custom domain registration (e.g., fitblocgym.com or fitblocgym.ph, typically ₱600–₱2,000/year depending on extension) is paid directly by Fitbloc Gym so management retains 100% ownership. The interactive preview is currently hosted at ₱0 at the moment; ongoing hosting and maintenance after the 3-month support period depend on Fitbloc’s preferred maintenance setup.
         </p>
       </section>
 
       <section>
         <div class="section-num">SECTION 04</div>
-        <h2>14-Day Sprint Execution Schedule</h2>
+        <h2>3 to 7 Day Delivery Schedule</h2>
         <div class="sprint-grid">
           <div class="sprint-card">
-            <div class="sprint-phase">SPRINT 01 · DAYS 1–3</div>
-            <h3>Flagship Launch &amp; Local SEO</h3>
+            <div class="sprint-phase">PHASE 01 · DAYS 1–2</div>
+            <h3>Content, Copy &amp; Domain Alignment</h3>
             <ul>
-              <li>Lock final club copy, rate inquiries, and domain DNS configuration.</li>
-              <li>Deploy production build to Vercel global CDN with SSL &amp; security headers.</li>
-              <li>Verify Google Business Profile link, JSON-LD schema, and Search Console indexing.</li>
+              <li>Confirm final copy, club photos, operating details, and any Tier 2 rate, coach, or class schedule showcase details.</li>
+              <li>Connect Fitbloc’s purchased custom domain DNS records and verify SSL certificate readiness.</li>
+              <li>Lock pre-launch revision checklist prior to final build pass.</li>
             </ul>
           </div>
           <div class="sprint-card">
-            <div class="sprint-phase">SPRINT 02 · DAYS 4–8 (TIER 2)</div>
-            <h3>Member Pass &amp; E-Wallet Flow</h3>
+            <div class="sprint-phase">PHASE 02 · DAYS 3–5</div>
+            <h3>Refinement &amp; Cross-Device QA</h3>
             <ul>
-              <li>Launch Member Pass Portal synced to website assessment inquiries.</li>
-              <li>Wire GCash/Maya reference pre-check and active Monthly/Student/Walk-In rates.</li>
-              <li>Complete mobile QA across iOS Safari and Android Chrome viewports.</li>
+              <li>Apply approved copy/visual revisions and build Tier 2 expanded showcase sections and analytics (if selected).</li>
+              <li>Verify responsive layout, tap targets, video playback, and load performance across iOS Safari, Android Chrome, and desktop.</li>
+              <li>Complete final client preview sign-off before production cutover.</li>
             </ul>
           </div>
           <div class="sprint-card">
-            <div class="sprint-phase">SPRINT 03 · DAYS 9–14 (TIER 3)</div>
-            <h3>Staff Operations &amp; Handover</h3>
+            <div class="sprint-phase">PHASE 03 · DAYS 5–7</div>
+            <h3>Production Launch &amp; Handover</h3>
             <ul>
-              <li>Deploy Staff Reception Console with live check-in logs &amp; floor capacity.</li>
-              <li>Enforce PostgreSQL Row-Level Security and RA 10173 PII masking rules.</li>
-              <li>Conduct on-site staff training at Doña Maria Building &amp; initiate 30-day warranty.</li>
+              <li>Publish final build on Fitbloc’s custom domain with HTTPS and clean security headers.</li>
+              <li>Verify structured data, submit sitemap for indexing, and align Google Business Profile links (Tier 2).</li>
+              <li>Transfer GitHub repository and source ownership; initiate the 3-month technical support and warranty period.</li>
             </ul>
           </div>
         </div>
@@ -638,78 +656,35 @@
 
       <section>
         <div class="section-num">SECTION 05</div>
-        <h2>Conservative Payback &amp; ROI Projection</h2>
-        <p>Modeled conservatively at <strong>₱150 average net value per captured digital walk-in or converted member inquiry</strong>.</p>
-        <table>
-          <thead>
-            <tr>
-              <th>Growth Scenario</th>
-              <th class="num">Digital Visits / Mo</th>
-              <th class="num">Monthly Lift</th>
-              <th class="num">Annualized Impact</th>
-              <th class="num">Tier 1 Payback</th>
-              <th class="num">Tier 2 Payback</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td>Conservative Baseline</td>
-              <td class="num">40</td>
-              <td class="num">₱6,000</td>
-              <td class="num">₱72,000</td>
-              <td class="num">2.5 mo</td>
-              <td class="num">5.8 mo</td>
-            </tr>
-            <tr>
-              <td><strong>Expected (Daraga / BU Corridor)</strong></td>
-              <td class="num"><strong>90</strong></td>
-              <td class="num"><strong>₱13,500</strong></td>
-              <td class="num"><strong>₱162,000</strong></td>
-              <td class="num"><strong>1.1 mo</strong></td>
-              <td class="num"><strong>2.6 mo</strong></td>
-            </tr>
-            <tr>
-              <td>Peak Season Growth</td>
-              <td class="num">150</td>
-              <td class="num">₱22,500</td>
-              <td class="num">₱270,000</td>
-              <td class="num">0.7 mo</td>
-              <td class="num">1.6 mo</td>
-            </tr>
-          </tbody>
-        </table>
-      </section>
-
-      <section>
-        <div class="section-num">SECTION 06</div>
         <h2>Commercial Terms, Ownership &amp; Data Privacy</h2>
         <div class="terms-box">
           <ul>
-            <li><strong>Payment Milestones:</strong> 50% down payment upon written approval to begin Sprint 1; 50% final balance upon verified live deployment and walkthrough. Payable via Bank Transfer, GCash, Maya, or Cash.</li>
-            <li><strong>100% Ownership Transfer:</strong> Upon final settlement, Fitbloc Gym owns 100% of the custom source code, GitHub repository, media assets, and connected domain.</li>
-            <li><strong>Philippine Data Privacy Act (RA 10173):</strong> All member/guest phone numbers and e-wallet reference codes are automatically masked (<code>09XX-***-**XX</code>) with zero unmasked personal records stored in public browser storage.</li>
-            <li><strong>Warranty &amp; Revisions:</strong> Includes up to two (2) structured design/copy revision cycles prior to launch plus 14–30 days complimentary technical support post-launch.</li>
+            <li><strong>Payment Milestones:</strong> 50% down payment upon written approval to begin Phase 1 (₱4,250 for Tier 1 or ₱7,650 for Tier 2); 50% final balance upon verified live deployment and handover. Payable via Bank Transfer, GCash, Maya, or Cash.</li>
+            <li><strong>100% Ownership Transfer:</strong> Upon final settlement, Fitbloc Gym owns 100% of the custom source code, GitHub repository, provided/integrated media assets, and custom domain.</li>
+            <li><strong>Hosting, Domain &amp; Post-Warranty Options:</strong> The interactive preview is hosted at ₱0 at the moment. Fitbloc Gym pays for and owns its custom domain directly. After the 3-month complimentary warranty, there is zero lock-in: Fitbloc may self-manage its repository/hosting or opt into per-request updates or an optional light maintenance plan.</li>
+            <li><strong>Warranty &amp; Revisions:</strong> Includes up to two (2) structured pre-launch revision cycles plus <strong>three (3) months (90 days)</strong> of complimentary post-launch technical support and bug-fix warranty covering layout issues, broken links, browser compatibility fixes, and uptime assistance.</li>
+            <li><strong>Philippine Data Privacy Act (RA 10173):</strong> The website operates strictly as an informational showcase with zero stored member databases, zero stored payment records, and zero intrusive third-party ad trackers. Direct inquiries route to Fitbloc Gym’s official Messenger, phone, and email channels.</li>
+            <li><strong>Explicit Scope Exclusions:</strong> This proposal covers the showcase website only. It excludes member management databases, online payment gateways or e-wallet integrations, staff portals, paid ad management, and on-site photography/videography—any of which may be quoted separately if needed later.</li>
+            <li><strong>Client Responsibilities &amp; Timeline Dependency:</strong> The 3 to 7 day delivery window begins once the 50% kickoff payment, domain registrar access, and requested copy/media approvals are received. Delays in feedback or asset delivery adjust the target launch date accordingly.</li>
+            <li><strong>Change Request Policy:</strong> Minor copy, photo, or spacing adjustments fall under the two (2) pre-launch revision rounds. Requests for brand-new pages, backend integrations, or structural additions outside the chosen tier will be quoted separately for approval before work begins.</li>
+            <li><strong>Confidentiality &amp; Portfolio Display:</strong> Non-public business information shared during the engagement remains strictly confidential. Upon live launch, Sean Jerve Rebancos may display the publicly live website as a completed project in his personal engineering portfolio.</li>
           </ul>
         </div>
       </section>
 
       <section>
-        <div class="section-num">SECTION 07</div>
+        <div class="section-num">SECTION 06</div>
         <h2>Formal Acceptance &amp; Project Kickoff</h2>
-        <p>Select the approved package tier below and sign to authorize Sprint 1 kickoff under Proposal Reference <strong>FITBLOC-2026-01</strong>.</p>
+        <p>Select the approved showcase package below and sign to authorize Phase 1 kickoff under Proposal Reference <strong>FITBLOC-2026-01</strong>.</p>
 
         <div class="tier-check-row">
           <div class="tier-check">
             <span class="checkbox-box" aria-hidden="true"></span>
-            <div><strong>Tier 1 — Flagship Website</strong><br />₱15,000 · 3–5 Days</div>
+            <div><strong>Tier 1 — Flagship Showcase Website</strong><br />₱8,500 · 3–5 Days · 3-Month Support &amp; Warranty</div>
           </div>
           <div class="tier-check">
             <span class="checkbox-box" aria-hidden="true"></span>
-            <div><strong>Tier 2 — Pass &amp; Member Portal</strong><br />₱35,000 · 7–10 Days</div>
-          </div>
-          <div class="tier-check">
-            <span class="checkbox-box" aria-hidden="true"></span>
-            <div><strong>Tier 3 — Operations Suite</strong><br />₱65,000 · 12–14 Days</div>
+            <div><strong>Tier 2 — Complete Showcase Website</strong><br />₱15,300 · 5–7 Days · 3-Month Support &amp; Warranty</div>
           </div>
         </div>
 
@@ -722,7 +697,7 @@
           <div>
             <div class="sign-line"></div>
             <div class="sign-label">Sean Jerve Rebancos</div>
-            <div class="sign-sub">Full-Stack Systems Architect · Saentax · seanjerverebancos@gmail.com</div>
+            <div class="sign-sub">Web Developer &amp; Systems Architect · seanjerverebancos@gmail.com</div>
           </div>
         </div>
       </section>

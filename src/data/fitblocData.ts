@@ -38,7 +38,7 @@ export interface FaqItem {
 }
 
 export interface ProposalTier {
-  id: 1 | 2 | 3;
+  id: 1 | 2;
   badge: string;
   name: string;
   pricePhp: number;
@@ -46,27 +46,6 @@ export interface ProposalTier {
   subtitle: string;
   recommended?: boolean;
   deliverables: string[];
-}
-
-export interface GuestPassRecord {
-  passId: string;
-  memberName: string;
-  maskedPhone: string;
-  goal: string;
-  visitTime: string;
-  tier: string;
-  verifiedGcashRef?: string;
-  createdAt: string;
-}
-
-export interface TurnstileLogEntry {
-  id: string;
-  time: string;
-  passId: string;
-  memberMasked: string;
-  accessType: string;
-  verification: string;
-  status: 'GRANTED';
 }
 
 export const FITBLOC_CONTACT = {
@@ -207,56 +186,34 @@ export const PROPOSAL_TIERS: ProposalTier[] = [
   {
     id: 1,
     badge: 'Tier 1 · 3 to 5 Days',
-    name: 'Flagship Website & Local SEO',
-    pricePhp: 15000,
+    name: 'Flagship Showcase Website',
+    pricePhp: 8500,
     timeline: '3–5 Days',
-    subtitle: 'One-time build · ₱0/month edge hosting on Vercel',
+    subtitle: 'One-time fee · 3-month technical support & warranty',
     deliverables: [
-      'Complete React + TypeScript obsidian flagship website (live interactive preview ready)',
-      'GSAP ScrollTrigger & Lenis smooth-scroll motion system across desktop and mobile',
-      'Autoplaying 28-second chaptered floor walkthrough with live verified Google Maps reviews',
+      'Custom React + TypeScript + GSAP/Lenis obsidian showcase website (live preview ready)',
+      'Autoplaying 28-second chaptered floor walkthrough with verified 5.0★ Google Maps reviews',
       'Full-width pointer-reactive facility gallery with frosted lightbox viewer',
-      'Direct 1-tap Messenger booking funnel, 12-hour live PHT schedule, and monochrome map',
-      'ExerciseGym JSON-LD Schema.org, robots.txt, sitemap.xml & /llms.txt AI search manifest',
+      'Live 12-hour Asia/Manila open status, embedded Google Map, FAQ & 1-tap Messenger link',
+      'ExerciseGym JSON-LD schema, sitemap.xml, /llms.txt & custom domain DNS connection',
+      '3 months (90 days) complimentary post-launch technical support and bug-fix warranty',
     ],
   },
   {
     id: 2,
     badge: 'Tier 2 · Recommended',
-    name: 'Dynamic Pass Engine & Member Portal',
-    pricePhp: 35000,
-    timeline: '7–10 Days',
-    subtitle: '7–10 Days · 50% down, 50% upon verified live launch',
+    name: 'Complete Showcase Website',
+    pricePhp: 15300,
+    timeline: '5–7 Days',
+    subtitle: 'One-time fee · 3-month support + scheduled content updates',
     recommended: true,
     deliverables: [
-      'Everything in Tier 1 Flagship Website & Local SEO',
-      'Member & Digital Pass Portal synced to website assessment inquiries',
-      'GCash & Maya QR payment reference verification workflow',
-      'Automated Messenger pre-filled receipt & pass generator with RA 10173 PII masking',
-      'Official Monthly / Student / Walk-In rate matrix & active promo slots',
-      '30 days complimentary post-launch updates and technical support',
+      'Everything in Tier 1 Flagship Showcase Website',
+      'Expanded showcase sections: informational membership/walk-in rates, coaches & group class schedule',
+      'Google Search Console verification, Google Business Profile link alignment & social preview cards',
+      'Privacy-friendly visit and click analytics (Google Maps directions & Messenger tap tracking)',
+      'Up to 2 scheduled content, photo, or promo updates per month during the 3-month support window',
+      '3 months (90 days) complimentary post-launch technical support and bug-fix warranty',
     ],
   },
-  {
-    id: 3,
-    badge: 'Tier 3 · 12 to 14 Days',
-    name: 'Facility & Reception Operations Suite',
-    pricePhp: 65000,
-    timeline: '12–14 Days',
-    subtitle: 'Full-stack operations · Supabase PostgreSQL RLS + RA 10173',
-    deliverables: [
-      'Everything in Tier 1 and Tier 2',
-      'Staff Reception & Turnstile Console with live pass lookup and check-in log',
-      'Real-time gym floor occupancy and peak-hour capacity indicator',
-      'RA 10173 encrypted member database with PostgreSQL Row-Level Security',
-      'Certified coach and personal training slot booking with renewal reminders',
-      'On-site staff walkthrough at 2/F Doña Maria Building + 30-day warranty',
-    ],
-  },
-];
-
-export const INITIAL_TURNSTILE_LOGS: TurnstileLogEntry[] = [
-  { id: 'log-1', time: '06:12:04', passId: 'FB-2026-8942', memberMasked: 'J*** R******', accessType: 'Monthly Unlimited', verification: 'Facial Recognition', status: 'GRANTED' },
-  { id: 'log-2', time: '06:28:41', passId: 'FB-2026-8930', memberMasked: 'M*** B******', accessType: 'Free Assessment', verification: 'Website Messenger', status: 'GRANTED' },
-  { id: 'log-3', time: '07:05:19', passId: 'FB-2026-8919', memberMasked: 'A*** C*******', accessType: 'Monthly Unlimited', verification: 'Facial Recognition', status: 'GRANTED' },
 ];
