@@ -280,47 +280,41 @@ export function FlagshipView({ onSwitchView, onScrollTop }: FlagshipViewProps) {
         className="relative z-20 w-full bg-obsidian border-t border-white/[0.09] pt-16 sm:pt-20 pb-[calc(2rem+env(safe-area-inset-bottom))] overflow-hidden"
       >
         <div className="w-full px-5 sm:px-8 lg:px-14">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-stretch">
-            {/* Left: Large Standalone Logo + Address Anchored Lower */}
-            <div className="footer-reveal lg:col-span-4 flex flex-col justify-between gap-8 py-1">
-              <FitblocMark className="h-20 sm:h-24 lg:h-28 w-auto text-chalk self-start" />
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+            {/* Left: Giant Standalone Fitbloc Mark Owning the Whole Left Column */}
+            <div className="footer-reveal lg:col-span-3 flex items-center justify-start lg:justify-center">
+              <FitblocMark className="h-24 sm:h-32 lg:h-44 xl:h-48 w-auto text-chalk" />
+            </div>
 
+            {/* Center: Merged Minimal Address + Emphasized 12-Hour Schedule */}
+            <div className="footer-reveal lg:col-span-5 lg:border-l lg:border-white/[0.08] lg:pl-10 flex flex-col gap-6">
               <div>
-                <h2 className="font-display text-2xl sm:text-3xl font-semibold tracking-[-0.03em] text-chalk leading-[1.1]">
+                <h2 className="font-display text-2xl sm:text-3xl lg:text-[32px] font-semibold tracking-[-0.03em] text-chalk leading-[1.08]">
                   2/F Doña Maria Building
                 </h2>
-
                 <a
                   href={FITBLOC_CONTACT.mapsUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="mt-1 inline-flex min-h-[44px] items-center gap-2 text-sm text-zinc-400 hover:text-chalk transition-colors leading-relaxed"
+                  className="mt-1 inline-flex min-h-[44px] items-center gap-2 text-sm text-zinc-400 hover:text-chalk transition-colors"
                 >
                   <MapPin className="h-4 w-4 text-zinc-500 shrink-0" strokeWidth={1.6} aria-hidden="true" />
                   <span>Brgy. Tagas, Daraga, 4501 Albay</span>
                 </a>
               </div>
-            </div>
 
-            {/* Center: Bold 12-Hour Operating Schedule */}
-            <div className="footer-reveal lg:col-span-4 lg:border-l lg:border-white/[0.08] lg:pl-10 flex flex-col justify-between">
-              <div>
-                <div className="inline-flex items-center gap-2 text-xs sm:text-[13px] font-medium text-zinc-300 pb-4 border-b border-white/[0.08] w-full">
-                  <Clock3 className="h-4 w-4 text-chalk shrink-0" strokeWidth={1.6} aria-hidden="true" />
-                  <span>{clubStatus.label}</span>
-                </div>
-
-                <div className="divide-y divide-white/[0.08]">
+              <div className="border-t border-white/[0.08] pt-5 flex flex-col gap-4">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6">
                   {HOURS_ROWS.map((row) => {
                     const isToday = row.isSunday ? clubStatus.dayIndex === 0 : clubStatus.dayIndex !== 0;
                     return (
-                      <div key={row.days} className="py-4 flex flex-col gap-1.5">
-                        <span className={cn('text-xs sm:text-[13px]', isToday ? 'text-zinc-200 font-medium' : 'text-zinc-500')}>
+                      <div key={row.days} className="flex flex-col gap-1">
+                        <span className={cn('text-xs', isToday ? 'text-zinc-300 font-medium' : 'text-zinc-500')}>
                           {row.days}
                         </span>
                         <span
                           className={cn(
-                            'font-display text-xl sm:text-2xl lg:text-[26px] xl:text-[29px] font-semibold tabular-nums tracking-[-0.03em] leading-none whitespace-nowrap',
+                            'font-display text-xl sm:text-2xl font-semibold tabular-nums tracking-[-0.03em] leading-none whitespace-nowrap',
                             isToday ? 'text-chalk' : 'text-zinc-400'
                           )}
                         >
@@ -330,18 +324,24 @@ export function FlagshipView({ onSwitchView, onScrollTop }: FlagshipViewProps) {
                     );
                   })}
                 </div>
-              </div>
 
-              <a
-                href={`mailto:${FITBLOC_CONTACT.email}`}
-                className="inline-flex min-h-[44px] items-center font-mono text-xs text-zinc-400 hover:text-chalk transition-colors self-start"
-              >
-                {FITBLOC_CONTACT.email}
-              </a>
+                <div className="flex flex-wrap items-center justify-between gap-x-5 gap-y-1 text-xs text-zinc-400">
+                  <span className="inline-flex items-center gap-1.5 text-zinc-300">
+                    <Clock3 className="h-3.5 w-3.5 text-chalk shrink-0" strokeWidth={1.6} aria-hidden="true" />
+                    <span>{clubStatus.label}</span>
+                  </span>
+                  <a
+                    href={`mailto:${FITBLOC_CONTACT.email}`}
+                    className="inline-flex min-h-[44px] items-center font-mono text-xs text-zinc-400 hover:text-chalk transition-colors"
+                  >
+                    {FITBLOC_CONTACT.email}
+                  </a>
+                </div>
+              </div>
             </div>
 
             {/* Right: Sleek Dark Black & White Grayscale Google Map */}
-            <div className="footer-reveal lg:col-span-4 relative z-0 isolate overflow-hidden rounded-[20px] border border-white/[0.1] bg-obsidian-elevated h-[230px] sm:h-[260px] lg:h-auto lg:min-h-[250px]">
+            <div className="footer-reveal lg:col-span-4 relative z-0 isolate overflow-hidden rounded-[20px] border border-white/[0.1] bg-obsidian-elevated h-[230px] sm:h-[260px] lg:h-[260px]">
               <iframe
                 title="Fitbloc Gym Daraga Google Maps Location"
                 src={FITBLOC_CONTACT.mapsEmbed}
