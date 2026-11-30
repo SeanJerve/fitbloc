@@ -38,7 +38,11 @@ export function App() {
     gsap.ticker.lagSmoothing(0);
 
     const onLoad = () => ScrollTrigger.refresh();
-    window.addEventListener('load', onLoad);
+    if (document.readyState === 'complete') {
+      ScrollTrigger.refresh();
+    } else {
+      window.addEventListener('load', onLoad, { once: true });
+    }
 
     return () => {
       window.removeEventListener('load', onLoad);
@@ -56,10 +60,11 @@ export function App() {
   }, []);
 
   const scrollToTop = () => {
-    if (lenisRef.current) {
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (lenisRef.current && !reduceMotion) {
       lenisRef.current.scrollTo(0, { duration: 1.1 });
     } else {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
     }
   };
 
@@ -75,10 +80,10 @@ export function App() {
 
         <header
           className={cn(
-            'fixed inset-x-0 top-0 z-[100] pt-[env(safe-area-inset-top)] transition-[background-color,border-color,padding,backdrop-filter] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]',
+            'fixed inset-x-0 top-0 z-[100] transition-[background-color,border-color,padding,backdrop-filter] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]',
             isScrolled
-              ? 'bg-obsidian/84 backdrop-blur-2xl border-b border-white/[0.08] py-2.5 sm:py-3'
-              : 'bg-gradient-to-b from-obsidian/75 to-transparent border-b border-transparent py-3.5 sm:py-5'
+              ? 'bg-obsidian/84 backdrop-blur-2xl border-b border-white/[0.08] pt-[calc(0.625rem+env(safe-area-inset-top))] pb-2.5 sm:pt-[calc(0.75rem+env(safe-area-inset-top))] sm:pb-3'
+              : 'bg-gradient-to-b from-obsidian/75 to-transparent border-b border-transparent pt-[calc(0.875rem+env(safe-area-inset-top))] pb-3.5 sm:pt-[calc(1.25rem+env(safe-area-inset-top))] sm:pb-5'
           )}
         >
           <div className="w-full px-5 sm:px-8 lg:px-14 flex items-center justify-between gap-4">

@@ -34,7 +34,7 @@ export const FITBLOC_CONTACT = {
 };
 
 export const TOUR_CHAPTERS: TourChapter[] = [
-  { index: '01', time: 0, timestamp: '00:00', label: 'Entrance & Face ID', detail: 'Facial recognition entry for active members—no plastic cards needed.' },
+  { index: '01', time: 0, timestamp: '00:00', label: 'Entrance & Face ID', detail: 'Facial recognition entry for active members, no plastic cards needed.' },
   { index: '02', time: 1.4, timestamp: '00:01', label: 'Member lockers', detail: 'Complimentary numbered lockers positioned near the entrance.' },
   { index: '03', time: 2.4, timestamp: '00:02', label: 'Cardio deck', detail: 'Cardio treadmills lined along the windows with natural light.' },
   { index: '04', time: 4, timestamp: '00:04', label: 'Strength machines', detail: 'Plate-loaded and selectorized commercial resistance stations.' },

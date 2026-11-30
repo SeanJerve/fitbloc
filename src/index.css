@@ -1,4 +1,4 @@
-/* Hallmark · v5.2.0 · theme: custom · idea: "Pure obsidian editorial flagship for Fitbloc Gym Daraga with GSAP ScrollTrigger + Lenis smooth scroll, Apple HIG 44px ergonomics, Material 3 tonal surfaces, Emil Kowalski spring physics, and monochrome grayscale map" · vibe: "editorial dark obsidian, pure photography, whisper-quiet monochrome craft" · axes: dark/grotesk-minimal/pure-monochrome */
+/* Hallmark · v5.2.0 · theme: custom · idea: "Pure obsidian editorial flagship for Fitbloc Gym Daraga with GSAP ScrollTrigger + Lenis smooth scroll, Apple HIG 44px ergonomics, Material 3 tonal surfaces, Emil Kowalski motion physics, and monochrome grayscale map" · vibe: "editorial dark obsidian, pure photography, whisper-quiet monochrome craft" · axes: dark/grotesk-minimal/pure-monochrome */
 @import "tailwindcss";
 @import "lenis/dist/lenis.css";
 
@@ -22,10 +22,6 @@
   --surface-obsidian: #050507;
   --surface-elevated: #0B0C10;
   --surface-chalk: #F7F7F8;
-  --carbon-sheen: rgba(255, 255, 255, 0.13);
-  --carbon-top: #16181D;
-  --carbon-mid: #0A0B0E;
-  --carbon-end: #121419;
   --focus-ring: #F7F7F8;
   --ease-apple: cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -84,12 +80,6 @@ button, a, [role="button"] {
   perspective: 1400px;
 }
 
-.card-brushed-carbon {
-  background-image:
-    radial-gradient(ellipse 80% 60% at 15% 0%, var(--carbon-sheen), transparent 55%),
-    linear-gradient(135deg, var(--carbon-top) 0%, var(--carbon-mid) 55%, var(--carbon-end) 100%);
-}
-
 /* Dark Monochrome Grayscale Google Maps Filter */
 .map-monochrome {
   filter: grayscale(100%) invert(92%) contrast(1.08) brightness(0.9);
@@ -119,46 +109,6 @@ button, a, [role="button"] {
   to {
     height: 0;
     opacity: 0;
-  }
-}
-
-@keyframes dialog-overlay-in {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
-}
-
-@keyframes dialog-overlay-out {
-  from {
-    opacity: 1;
-  }
-  to {
-    opacity: 0;
-  }
-}
-
-@keyframes dialog-content-in {
-  from {
-    opacity: 0;
-    transform: translate(-50%, -48%) scale(0.975);
-  }
-  to {
-    opacity: 1;
-    transform: translate(-50%, -50%) scale(1);
-  }
-}
-
-@keyframes dialog-content-out {
-  from {
-    opacity: 1;
-    transform: translate(-50%, -50%) scale(1);
-  }
-  to {
-    opacity: 0;
-    transform: translate(-50%, -48%) scale(0.975);
   }
 }
 

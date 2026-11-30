@@ -40,49 +40,27 @@ export interface ButtonProps
 }
 
 /**
- * Every Fitbloc button inherits brushed-carbon 3D perspective tilt + cursor specular
- * glare physics on fine pointers, while honoring prefers-reduced-motion and touch ergonomics.
+ * Subtle 3D perspective tilt driven imperatively (zero React re-renders on pointermove),
+ * honoring prefers-reduced-motion and touch ergonomics.
  */
 export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
   ({ className, variant, size, asChild = false, style, onPointerMove, onPointerLeave, children, ...props }, ref) => {
-    const [tiltStyle, setTiltStyle] = React.useState<{
-      transform: string;
-      gx: number;
-      gy: number;
-      active: boolean;
-    }>({ transform: 'perspective(700px) rotateX(0deg) rotateY(0deg)', gx: 50, gy: 50, active: false });
-
-    const handlePointerMove = (e: React.PointerEvent<HTMLButtonElement>) => {
-      onPointerMove?.(e);
+    const handlePointerMove = (e: React.PointerEvent<HTMLElement>) => {
+      onPointerMove?.(e as React.PointerEvent<HTMLButtonElement>);
       if (e.pointerType === 'touch') return;
       if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-      const rect = e.currentTarget.getBoundingClientRect();
+      const el = e.currentTarget;
+      const rect = el.getBoundingClientRect();
       const px = (e.clientX - rect.left) / Math.max(1, rect.width);
       const py = (e.clientY - rect.top) / Math.max(1, rect.height);
       const ry = ((px - 0.5) * 5).toFixed(2);
       const rx = ((0.5 - py) * 5).toFixed(2);
-      setTiltStyle({
-        transform: `perspective(700px) rotateX(${rx}deg) rotateY(${ry}deg) translateZ(0)`,
-        gx: Math.round(px * 100),
-        gy: Math.round(py * 100),
-        active: true,
-      });
+      el.style.transform = `perspective(700px) rotateX(${rx}deg) rotateY(${ry}deg) translateZ(0)`;
     };
 
-    const handlePointerLeave = (e: React.PointerEvent<HTMLButtonElement>) => {
-      onPointerLeave?.(e);
-      setTiltStyle({
-        transform: 'perspective(700px) rotateX(0deg) rotateY(0deg)',
-        gx: 50,
-        gy: 50,
-        active: false,
-      });
-    };
-
-    const glareColor = variant === 'white' ? 'rgba(5,5,7,0.1)' : 'rgba(255,255,255,0.22)';
-    const combinedStyle: React.CSSProperties = {
-      transform: tiltStyle.transform,
-      ...style,
+    const handlePointerLeave = (e: React.PointerEvent<HTMLElement>) => {
+      onPointerLeave?.(e as React.PointerEvent<HTMLButtonElement>);
+      e.currentTarget.style.transform = 'perspective(700px) rotateX(0deg) rotateY(0deg)';
     };
 
     if (asChild) {
@@ -90,9 +68,9 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
         <Slot
           ref={ref}
           data-slot="button"
-          style={combinedStyle}
-          onPointerMove={handlePointerMove as React.PointerEventHandler<HTMLElement>}
-          onPointerLeave={handlePointerLeave as React.PointerEventHandler<HTMLElement>}
+          style={style}
+          onPointerMove={handlePointerMove}
+          onPointerLeave={handlePointerLeave}
           className={cn(buttonVariants({ variant, size, className }))}
           {...props}
         >
@@ -105,20 +83,12 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
       <button
         ref={ref}
         data-slot="button"
-        style={combinedStyle}
+        style={style}
         onPointerMove={handlePointerMove}
         onPointerLeave={handlePointerLeave}
         className={cn(buttonVariants({ variant, size, className }))}
         {...props}
       >
-        <span
-          aria-hidden="true"
-          style={{
-            background: `radial-gradient(circle 85px at ${tiltStyle.gx}% ${tiltStyle.gy}%, ${glareColor}, transparent 70%)`,
-            opacity: tiltStyle.active ? 1 : 0,
-          }}
-          className="pointer-events-none absolute inset-0 rounded-[inherit] transition-opacity duration-200"
-        />
         <span className="relative z-10 inline-flex items-center justify-center gap-2">{children}</span>
       </button>
     );

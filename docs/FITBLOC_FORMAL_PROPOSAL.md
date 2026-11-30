@@ -16,7 +16,7 @@
 
 Fitbloc Gym operates an air-conditioned commercial strength and conditioning facility with ceiling fans, facial recognition entry, commercial equipment, and twelve included member amenities at 2/F Doña Maria Bldg., Brgy. Tagas, Daraga, Albay—reflected in its **5.0-star rating across 33 verified Google Maps reviews**.
 
-While Fitbloc Gym already maintains an active, responsive presence on social media, prospective members searching Google or AI search tools for a gym in Daraga currently do not have a dedicated, owned website where they can explore the facility in one organized destination. This proposal outlines a straightforward, fixed-fee engagement to launch Fitbloc’s official showcase website—starting from a working preview currently hosted at **₱0 at the moment**—with full freedom to customize every asset and section at no extra cost, 100% ownership of source code and domain, and three (3) months of complimentary post-launch technical support and warranty.
+While Fitbloc Gym already maintains an active, responsive presence on social media, prospective members searching Google or AI search tools for a gym in Daraga currently do not have a dedicated, owned website where they can explore the facility in one organized destination. This proposal outlines a straightforward, fixed-fee engagement to launch Fitbloc’s official showcase website, starting from a working preview currently hosted at **₱0**, with full freedom to customize every asset and section at no extra cost, 100% ownership of source code and domain, and three (3) months of complimentary post-launch technical support and warranty.
 
 ---
 
@@ -26,7 +26,7 @@ While Fitbloc Gym already maintains an active, responsive presence on social med
 | :--- | :--- | :--- | :--- |
 | **Search & AI Discovery** | No dedicated website domain indexed for local Daraga or Albay gym searches. | Allow prospective members searching Google or AI tools to reach an official Fitbloc website directly beyond social feeds. | Custom flagship website configured with `ExerciseGym` JSON-LD schema, `sitemap.xml`, and `/llms.txt` AI manifest. |
 | **Centralized Facility Showcase** | Equipment photos, amenities, hours, and member feedback are spread across separate social posts and map listings. | Give first-time visitors one clean destination to inspect the actual training floor, equipment, and amenities before visiting. | 28-second chaptered floor walkthrough, interactive equipment gallery, 12-amenity breakdown, and verified 5.0★ Google reviews. |
-| **Location & Schedule Clarity** | Visitors switch between pages to confirm exact operating hours, building floor location, and inquiry links. | Support Fitbloc’s already responsive front-desk Messenger team with instant, always-current club information on any device. | Live Asia/Manila 12-hour open status, embedded Google Map pin, first-visit FAQ, and direct 1-tap Messenger shortcut. |
+| **Location & Schedule Clarity** | Visitors switch between pages to confirm exact operating hours, building floor location, and inquiry links. | Support Fitbloc’s already responsive front-desk Messenger team with instant, always-current club information on any device. | Live Asia/Manila 12-hour open status, embedded Google Map pin, first-visit FAQ, and direct Facebook Page shortcut. |
 
 ---
 
@@ -41,15 +41,15 @@ Both packages are structured as **one-time showcase website fees** with zero man
 | Custom React + TypeScript + GSAP/Lenis Flagship Showcase (Live Preview Ready) | Included | Included |
 | Full Pre-Launch Customization & Swapping of Fitbloc’s Official Photos, Videos, Copy & Layout | Included (Free) | Included (Free) |
 | 28s Chaptered Floor Walkthrough, Interactive Gallery & Verified 5.0★ Reviews | Included | Included |
-| Live 12-Hr PHT Schedule, Embedded Google Map, First-Visit FAQ & 1-Tap Messenger Link | Included | Included |
-| Local SEO (`ExerciseGym` JSON-LD, Sitemap, `/llms.txt`) & Custom Domain DNS Connection* | Included | Included |
+| Live 12-Hr PHT Schedule, Embedded Google Map, First-Visit FAQ & Direct Facebook Link | Included | Included |
+| Local SEO (`ExerciseGym` JSON-LD, Sitemap, `/llms.txt`) & Custom Domain DNS Connection | Included | Included |
 | Expanded Showcase Sections (Informational Rates, Coaches & Group Class Schedule) | — | Included |
 | Google Search Console Verification, Google Business Profile Alignment & Social Share Cards | — | Included |
-| Privacy-Friendly Visit & Click Analytics (Maps & Messenger Tap Tracking) | — | Included |
+| Privacy-Friendly Visit & Click Analytics (Google Maps & Facebook Tap Tracking) | — | Included |
 | Scheduled Content & Media Updates (Up to 2 updates/month during 3-month support window) | — | Included |
 | **Post-Launch Technical Support & Bug-Fix Warranty** | **3 Months (90 Days)** | **3 Months (90 Days)** |
 
-*\*Custom domain registration (e.g., `fitblocgym.com` or `fitblocgym.ph`, typically ₱600–₱2,000/year depending on extension) is paid directly by Fitbloc Gym so management retains 100% ownership. The interactive preview is currently hosted at ₱0 at the moment; ongoing hosting and maintenance after the 3-month support period depend on Fitbloc’s preferred maintenance setup.*
+Note: Custom domain registration (e.g., `fitblocgym.com` or `fitblocgym.ph`, typically ₱600–₱2,000/year depending on extension) is paid directly by Fitbloc Gym so management retains 100% ownership. The interactive preview is currently hosted at ₱0; ongoing hosting and maintenance after the 3-month support period depend on Fitbloc’s preferred maintenance setup.
 
 ---
 
@@ -75,9 +75,9 @@ Both packages are structured as **one-time showcase website fees** with zero man
 - **Preview Concept & Free Pre-Launch Customization:** The live preview at `https://fitbloc.vercel.app` is an example built strictly from publicly available Fitbloc Gym information so management can review a working concept. Prior to launch, Fitbloc Gym has full freedom to revise wording, adjust layout/sections, or replace any photos or videos with its own official assets at **zero extra charge**.
 - **Payment Milestones:** 50% down payment upon written approval to begin Phase 1 (`₱4,250` for Tier 1 or `₱7,650` for Tier 2); 50% final balance upon verified live deployment and handover. Payable via Bank Transfer, GCash, Maya, or Cash.
 - **100% Ownership Transfer:** Upon final settlement, Fitbloc Gym owns 100% of the custom source code, GitHub repository, provided/integrated media assets, and custom domain.
-- **Hosting, Domain & Post-Warranty Options:** The interactive preview is hosted at ₱0 at the moment. Fitbloc Gym pays for and owns its custom domain directly. After the 3-month complimentary warranty, there is zero lock-in: Fitbloc may self-manage its repository/hosting or opt into per-request updates or an optional light maintenance plan.
+- **Hosting, Domain & Post-Warranty Options:** The interactive preview is currently hosted at ₱0. Fitbloc Gym pays for and owns its custom domain directly. After the 3-month complimentary warranty, there is zero lock-in: Fitbloc may self-manage its repository/hosting or opt into per-request updates or an optional light maintenance plan.
 - **Post-Launch Technical Support & Warranty:** All packages include **three (3) months (90 days)** of complimentary post-launch technical support and bug-fix warranty covering layout issues, broken links, browser compatibility fixes, and uptime assistance.
-- **Philippine Data Privacy Act (RA 10173):** The website operates strictly as an informational showcase with zero stored member databases, zero stored payment records, and zero intrusive third-party ad trackers. Direct inquiries route to Fitbloc Gym’s official Messenger, phone, and email channels.
+- **Philippine Data Privacy Act (RA 10173):** The website operates strictly as an informational showcase with zero stored member databases, zero stored payment records, and zero intrusive third-party ad trackers. Direct inquiries route to Fitbloc Gym’s official Facebook page, phone, and email channels.
 - **Explicit Scope Exclusions:** This proposal covers the showcase website only. It excludes member management databases, online payment gateways or e-wallet integrations, staff portals, paid ad management, and on-site photography/videography—any of which may be quoted separately if needed later.
 - **Client Responsibilities & Timeline Dependency:** The 3 to 7 day delivery window begins once the 50% kickoff payment, domain registrar access, and Fitbloc’s preferred copy/media assets are received. Delays in feedback or asset delivery adjust the target launch date accordingly.
 - **Change Request Policy:** All showcase copy, media, color, and layout edits before launch are included at no extra charge. Only brand-new custom backend systems, databases, or third-party integrations outside the showcase website scope would be quoted separately for approval before work begins.

@@ -18,11 +18,8 @@ export default defineConfig({
           'vendor-gsap': ['gsap', '@gsap/react', 'lenis'],
           'vendor-ui': [
             '@radix-ui/react-accordion',
-            '@radix-ui/react-dialog',
-            '@radix-ui/react-slider',
             '@radix-ui/react-slot',
             'lucide-react',
-            'sonner',
           ],
         },
       },

@@ -143,7 +143,7 @@ export function FlagshipView() {
           </h1>
 
           <p className="hero-sub mt-5 sm:mt-6 max-w-[34ch] sm:max-w-[46ch] text-[15px] sm:text-[17px] text-zinc-300 leading-relaxed">
-            Built for focused training in Daraga—a clean, well-kept space to show up and do the work.
+            Built for focused training in Daraga: a clean, well-kept space to show up and do the work.
           </p>
 
           <div className="hero-ctas mt-8 sm:mt-10 flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-3.5 w-full max-w-[340px] sm:max-w-none sm:w-auto">
@@ -177,13 +177,8 @@ export function FlagshipView() {
               </Button>
             </div>
 
-            <Button
-              variant="glass"
-              size="lg"
-              className="w-full sm:w-auto"
-              onClick={() => document.getElementById('tour')?.scrollIntoView({ behavior: 'smooth' })}
-            >
-              Explore Floor
+            <Button asChild variant="glass" size="lg" className="w-full sm:w-auto">
+              <a href="#tour">Explore Floor</a>
             </Button>
           </div>
         </div>
@@ -206,18 +201,19 @@ export function FlagshipView() {
                 <React.Fragment key={perk.title}>
                   <button
                     type="button"
+                    aria-pressed={isActive}
                     onMouseEnter={() => setActivePerkIdx(idx)}
                     onFocus={() => setActivePerkIdx(idx)}
                     onClick={() => setActivePerkIdx(idx)}
                     className={cn(
                       'perk-word font-display text-[20px] sm:text-3xl lg:text-[40px] font-medium tracking-[-0.03em] leading-[1.2] cursor-pointer transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] min-h-[44px] focus-visible:outline-2 focus-visible:outline-chalk rounded-lg px-1',
-                      isActive ? 'text-chalk' : 'text-zinc-500 hover:text-zinc-200'
+                      isActive ? 'text-chalk' : 'text-zinc-400 hover:text-zinc-200'
                     )}
                   >
                     {perk.title}
                   </button>
                   {idx < AMENITIES.length - 1 && (
-                    <span className="perk-word text-zinc-700 text-lg sm:text-2xl lg:text-3xl select-none font-light" aria-hidden="true">
+                    <span className="perk-word text-zinc-600 text-lg sm:text-2xl lg:text-3xl select-none font-light" aria-hidden="true">
                       /
                     </span>
                   )}
@@ -226,7 +222,7 @@ export function FlagshipView() {
             })}
           </div>
 
-          <div className="mt-8 sm:mt-10 min-h-[52px] flex items-center justify-center px-2">
+          <div className="mt-8 sm:mt-10 min-h-[52px] flex items-center justify-center px-2" aria-live="polite">
             <AnimatePresence mode="wait">
               <motion.p
                 key={activePerk.title}
@@ -247,9 +243,9 @@ export function FlagshipView() {
 
           {/* Compact Integrated FAQ Before Gallery */}
           <div id="faq" className="mt-16 sm:mt-20 lg:mt-24 mx-auto max-w-[820px] text-left">
-            <h3 className="font-display text-xl sm:text-2xl font-semibold tracking-[-0.025em] text-chalk text-center">
+            <h2 className="font-display text-xl sm:text-2xl font-semibold tracking-[-0.025em] text-chalk text-center">
               Before your first visit.
-            </h3>
+            </h2>
             <div className="mt-6 border-y border-white/[0.09]">
               <Accordion type="single" collapsible defaultValue={FITBLOC_FAQS[0].id}>
                 {FITBLOC_FAQS.map((faq) => (
@@ -302,7 +298,7 @@ export function FlagshipView() {
                     const isToday = row.isSunday ? clubStatus.dayIndex === 0 : clubStatus.dayIndex !== 0;
                     return (
                       <div key={row.days} className="flex flex-col gap-1">
-                        <span className={cn('text-xs', isToday ? 'text-zinc-300 font-medium' : 'text-zinc-500')}>
+                        <span className={cn('text-xs', isToday ? 'text-zinc-300 font-medium' : 'text-zinc-400')}>
                           {row.days}
                         </span>
                         <span
@@ -350,7 +346,7 @@ export function FlagshipView() {
           </div>
 
           {/* Slim Edge-to-Edge Bottom Bar */}
-          <div className="mt-12 pt-5 border-t border-white/[0.07] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-zinc-500">
+          <div className="mt-12 pt-5 border-t border-white/[0.07] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-zinc-400">
             <div className="flex items-center gap-3">
               <span>© {new Date().getFullYear()} Fitbloc Daraga</span>
               <span className="h-3 w-px bg-white/15" aria-hidden="true" />
